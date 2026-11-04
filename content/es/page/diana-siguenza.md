@@ -26,7 +26,7 @@ Fundadora (Chief Executive Officer) SEE Talent
 
 es una de las
 
-[Mujeres Auténticas 2024](https://es.theglobal.school/mujeres-autenticas/)
+[Mujeres Auténticas 2024](https://awards.pro-latam.org/categoria/mujeres-autenticas-de-america-latina)
 
 - [Descripción](#)
 - [Módulo 1](#)
@@ -34,7 +34,7 @@ es una de las
 - [Módulo 3](#)
 - [Recursos](#)
 
-*Diana Siguenza es una de las [Mujeres Auténticas](https://es.theglobal.school/mujeres-autenticas/) de este 2024.*
+*Diana Siguenza es una de las [Mujeres Auténticas](https://awards.pro-latam.org/categoria/mujeres-autenticas-de-america-latina) de este 2024.*
 
 \_\_\_\_
 

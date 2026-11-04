@@ -26,7 +26,7 @@ Directora General y Fundadora de la Fundación Mexicana del Pie Equino Varo A.C.
 
 es una de las
 
-[Mujeres Auténticas 2024](https://es.theglobal.school/mujeres-autenticas/)
+[Mujeres Auténticas 2024](https://awards.pro-latam.org/categoria/mujeres-autenticas-de-america-latina)
 
 - [Descripción](#)
 - [Módulo 1](#)
@@ -34,7 +34,7 @@ es una de las
 - [Módulo 3](#)
 - [Módulo 4](#)
 
-*Male García  es una de las [Mujeres Auténticas](https://es.theglobal.school/mujeres-autenticas/) de este 2024.*
+*Male García  es una de las [Mujeres Auténticas](https://awards.pro-latam.org/categoria/mujeres-autenticas-de-america-latina) de este 2024.*
 
 \_\_\_\_
 

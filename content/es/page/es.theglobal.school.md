@@ -58,7 +58,7 @@ Desde 2010. Viena, Berlín & Ginebra
 
 **En línea**
 
-*[**MÁS INFORMACIÓN,  CLICK AQUÍ**](https://es.theglobal.school/mujeres-autenticas/)*
+*[**MÁS INFORMACIÓN,  CLICK AQUÍ**](https://awards.pro-latam.org/categoria/mujeres-autenticas-de-america-latina)*
 
 **Premios Latin American Leaders Awards**
 

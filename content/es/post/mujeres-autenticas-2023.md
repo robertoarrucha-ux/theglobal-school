@@ -14,7 +14,7 @@ targetKeyword: "Mujeres Auténticas 2023"
 sourceUrl: "https://es.theglobal.school/mujeres-autenticas-2023/"
 images: ["/media/2023/02/Blanca-Mujeres-Autenticas-3.webp", "/media/2023/02/Sofia-Bustos-Mujeres-Autenticas.webp", "/media/2023/02/Jessica-Jacob-Mujeres-Autenticas-1.webp", "/media/2023/02/Maria-Angelica-Mujeres-Autenticas-1.webp", "/media/2023/02/Paola-Schietekat-Mujeres-Autenticas-1.webp", "/media/2023/02/Sandra-Herrera-Mujeres-Autenticas-1.webp", "/media/2023/02/Cruz-Helena-Mujeres-Autenticas.webp", "/media/2023/02/Cristal-Pelayo-Mujeres-Autenticas.webp", "/media/2023/02/Georgina-Estrada-Mujeres-Autenticas.webp", "/media/2023/02/Dalisa-Cisneros-Mujeres-Autenticas-.webp", "/media/2023/02/Marga-de-la-Fuente-Mujeres-Autenticas.webp", "/media/2023/02/Graciela-Mujeres-Autenticas.webp", "/media/2023/02/Lina-Rodriguez-Mujeres-Autenticas.webp", "/media/2023/02/Fiorella-Martin-Bertuzzi-Mujeres-Autenticas.webp", "/media/2023/02/Judith-Vergara-Mujeres-Autenticas.webp", "/media/2023/02/Ana-Andon-Mujeres-Autenticas.webp", "/media/2023/02/TRILCE-OVILLA-BUENO-Mujeres-Autenticas-.webp", "/media/2023/02/Sarita-Guadalupe.webp"]
 ---
-Reconocemos a las mujeres líderes de gobierno, empresa y/o ONG de habla-hispana, que por su autenticidad han inspirado a otras a liderar. Conoce la convocatoria, [click aqui.](https://es.theglobal.school/mujeres-autenticas/)
+Reconocemos a las mujeres líderes de gobierno, empresa y/o ONG de habla-hispana, que por su autenticidad han inspirado a otras a liderar. Conoce la convocatoria, [click aqui.](https://awards.pro-latam.org/categoria/mujeres-autenticas-de-america-latina)
 
 ![](/media/2023/02/Blanca-Mujeres-Autenticas-3.webp)
 

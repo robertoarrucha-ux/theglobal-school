@@ -20,6 +20,11 @@ export async function getStaticPaths() {
     'bienvenido-a-los-latin-american-leaders-awards',
     'equipo-latam-awards',
     'confirmacion-de-postulacion-latam-awards',
+    // Franquicias se sustituye por la pagina de aliados, que es la vigente.
+    'franquicias-y-representantes-oficiales',
+    // Mujeres Autenticas lo organiza Pro-Latam: su pagina viva es la categoria
+    // en awards.pro-latam.org, no esta.
+    'mujeres-autenticas',
   ]);
   const posts = await getCollection('posts', (e) => e.data.lang === LANG);
   const pages = await getCollection('pages', (e) => e.data.lang === LANG);

@@ -255,6 +255,11 @@
           "type": 301
         },
         {
+          "source": "/franquicias-y-representantes-oficiales/",
+          "destination": "/aliados/",
+          "type": 301
+        },
+        {
           "source": "/happiness-in-europe/",
           "destination": "https://theglobal.school/happiness-is-expensive/",
           "type": 301
@@ -407,6 +412,11 @@
         {
           "source": "/mujeres-autenticas-20/",
           "destination": "https://es.theglobal.school/mujeres-autenticas-2023/",
+          "type": 301
+        },
+        {
+          "source": "/mujeres-autenticas/",
+          "destination": "https://awards.pro-latam.org/categoria/mujeres-autenticas-de-america-latina",
           "type": 301
         },
         {
@@ -964,6 +974,11 @@
           "type": 301
         },
         {
+          "source": "/franquicias-y-representantes-oficiales/",
+          "destination": "/aliados/",
+          "type": 301
+        },
+        {
           "source": "/happiness-in-europe/",
           "destination": "https://theglobal.school/happiness-is-expensive/",
           "type": 301
@@ -1151,6 +1166,11 @@
         {
           "source": "/mujeres-autenticas-20/",
           "destination": "https://es.theglobal.school/mujeres-autenticas-2023/",
+          "type": 301
+        },
+        {
+          "source": "/mujeres-autenticas/",
+          "destination": "https://awards.pro-latam.org/categoria/mujeres-autenticas-de-america-latina",
           "type": 301
         },
         {
