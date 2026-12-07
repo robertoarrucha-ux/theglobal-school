@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import AwardsNote from '../components/AwardsNote.astro';
+import CourseVideos from '../components/CourseVideos.astro';
 import { LANG } from '../lib/site';
 
 const { data: d, readingTime, related = [], isAward = false } = Astro.props;
@@ -49,6 +50,7 @@ const jsonLd = {
     <div class="article-body">
       {isAward && <AwardsNote />}
       <slot />
+      <CourseVideos videos={d.videos} title={d.title} />
     </div>
   </article>
 

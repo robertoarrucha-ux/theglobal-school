@@ -13,6 +13,7 @@ hero: "/media/2024/04/Instagram-Post-Cuadrado-presentacion-profesional-foto-rosa
 targetKeyword: ""
 sourceUrl: "https://es.theglobal.school/tzunun/"
 images: ["/media/2024/04/Instagram-Post-Cuadrado-presentacion-profesional-foto-rosa.webp", "/media/2023/06/Logo-Transparent-The-Global-School-for-New-Leadeship-300x87.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1-150x150.webp", "/media/2019/06/Liz-Marcela-Summit-circle-cropped-150x150.webp", "/media/2019/06/Irma-Murillo-leaders-circle-cropped-150x150.webp", "/media/2020/07/Billy-crop-circle-150x150.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2019/10/FDA-logo.webp", "/media/2023/04/vienna.school-logo-webp.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2023/04/Impact-Hub-Vienna-Logo-webp.webp"]
+videos: [{"driveId": "1Cz4YzOmkzpnYSSo6QbZzbxQYvyI6zMQ2", "label": "Módulo 1"}, {"driveId": "1CUjgtg-wVja2YBf4FIalA3rB9jAUND0p", "label": "Módulo 2"}, {"driveId": "1O_8OUavwcwsr50EnpmFjjeAJLEF44RNC", "label": "Módulo 3"}]
 ---
 # Viajando por el emprendimiento
 

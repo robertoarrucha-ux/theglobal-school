@@ -13,6 +13,7 @@ hero: "/media/2023/11/JUAN-CLAUDIO-DE-OLIVA.webp"
 targetKeyword: ""
 sourceUrl: "https://es.theglobal.school/green-cloud/"
 images: ["/media/2023/11/JUAN-CLAUDIO-DE-OLIVA.webp", "/media/2023/06/Logo-Transparent-The-Global-School-for-New-Leadeship-300x87.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1-150x150.webp", "/media/2019/06/Liz-Marcela-Summit-circle-cropped-150x150.webp", "/media/2019/06/Irma-Murillo-leaders-circle-cropped-150x150.webp", "/media/2020/07/Billy-crop-circle-150x150.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2019/10/FDA-logo.webp", "/media/2023/04/vienna.school-logo-webp.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2023/04/Impact-Hub-Vienna-Logo-webp.webp"]
+videos: [{"driveId": "12OBxMWxkXEwcQ9R2LhPb-0q3x637LI7w", "label": "Módulo 1"}, {"driveId": "1Pt3oy3BDyCr4vfrvuovfh84H4OWYLV5T", "label": "Módulo 2"}, {"driveId": "1uTBIMVlRfeFbuEKVLGe4aSDOFznCMqcR", "label": "Módulo 3"}]
 ---
 # Liderazgo y Tecnología para la Acción Climática
 

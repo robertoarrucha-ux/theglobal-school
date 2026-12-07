@@ -13,6 +13,7 @@ hero: "/media/2023/05/Liderazgo-y-Accion-Climatica-Ligia-Castro-de-Doens-.webp"
 targetKeyword: "Liderazgo Público para la Acción Climática"
 sourceUrl: "https://es.theglobal.school/liderazgo-publico-para-la-accion-climatica/"
 images: ["/media/2023/05/Liderazgo-y-Accion-Climatica-Ligia-Castro-de-Doens-.webp", "/media/2019/05/TRANS-WHITE-Logo-The-Global-School-4-SL.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1-150x150.webp", "/media/2019/06/Liz-Marcela-Summit-circle-cropped-150x150.webp", "/media/2019/06/Irma-Murillo-leaders-circle-cropped-150x150.webp", "/media/2020/07/Billy-crop-circle-150x150.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2019/10/FDA-logo.webp", "/media/2023/04/vienna.school-logo-webp.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2023/04/Impact-Hub-Vienna-Logo-webp.webp"]
+videos: [{"driveId": "1VdRHbxWXI07cX5HsRcFyXsslcyL5vwGy", "label": "Módulo 1"}, {"driveId": "1MpRcHTiHe4y5w-L-E9dmrg7uDET2V6ga", "label": "Módulo 2"}]
 ---
 # Liderazgo Público para la Acción Climática
 

@@ -13,6 +13,7 @@ hero: "/media/2024/05/Instagram-Post-Cuadrado-presentacion-profesional-foto-rosa
 targetKeyword: ""
 sourceUrl: "https://es.theglobal.school/diana-siguenza/"
 images: ["/media/2024/05/Instagram-Post-Cuadrado-presentacion-profesional-foto-rosa.webp", "/media/2023/06/Logo-Transparent-The-Global-School-for-New-Leadeship-300x87.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1-150x150.webp", "/media/2019/06/Liz-Marcela-Summit-circle-cropped-150x150.webp", "/media/2019/06/Irma-Murillo-leaders-circle-cropped-150x150.webp", "/media/2020/07/Billy-crop-circle-150x150.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2019/10/FDA-logo.webp", "/media/2023/04/vienna.school-logo-webp.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2023/04/Impact-Hub-Vienna-Logo-webp.webp"]
+videos: [{"driveId": "1666BJ4YKNhmEhbbQbGjouYkvr2OPTnNA", "label": "Módulo 1"}, {"driveId": "1q01okOTCqNG60MhNUzH88SZqme_NPORV", "label": "Módulo 2"}, {"driveId": "1n9d6cVy2KvUd3otsiD2FanBGoes2ZqA4", "label": "Módulo 3"}]
 ---
 # Liderazgo de talento joven
 

@@ -1,8 +1,9 @@
 """Escribe los videos de Drive de cada curso en el frontmatter de su pagina.
 
 Fuente: migration/drive_videos.json (generado por extract_drive_videos.py).
-Solo toca las paginas marcadas isCourse. Idempotente: si la pagina ya tiene un
-campo videos, lo sustituye en vez de duplicarlo.
+Toca todas las paginas del inventario, menos los videos de la lista EXCLUIR de
+abajo. Idempotente: si la pagina ya tiene un campo videos, lo sustituye en vez
+de duplicarlo.
 
 El valor se escribe como JSON en una linea, igual que el campo images que ya
 usan estas paginas: YAML lo acepta y deja el frontmatter legible.
@@ -18,9 +19,28 @@ ROOT = Path(__file__).resolve().parent.parent
 WRITE = '--write' in sys.argv
 pages = json.loads((ROOT / 'migration' / 'drive_videos.json').read_text(encoding='utf-8'))
 
+# Videos que estaban publicados en el WordPress original por error y NO se
+# restauran. Detectados leyendo el titulo de cada archivo en Drive.
+#
+# "FRUTO BENDITO 1" es el Modulo 1 de liderazgo-desde-la-cuna-curso (su serie es
+# FRUTO BENDITO 1, 2 y 3). Otras 7 paginas se crearon duplicando la suya y nadie
+# quito ese primer video: en todas aparece antes del Modulo 1 propio del curso.
+FRUTO_BENDITO = '1B6ktmeUcDZl-RRTtx8Agd7lmZqEhsAzA'
+FRUTO_BENDITO_ORIGEN = 'liderazgo-desde-la-cuna-curso'
+# En malegarcia, el Modulo 2 es "Eva Robles (2).mp4", de otra instructora. Su
+# propio Modulo 2 no esta en el export, asi que ese hueco queda vacio.
+EXCLUIR = {('malegarcia', '120hyvTHsHzlf344L99F2Yow5A7L76QCi')}
+
+
+def excluido(slug, fid):
+    if fid == FRUTO_BENDITO and slug != FRUTO_BENDITO_ORIGEN:
+        return True
+    return (slug, fid) in EXCLUIR
+
+
 changed = 0
 for p in pages:
-    if not p['isCourse'] or not p['contentFile']:
+    if not p['contentFile']:
         continue
     if any(v.get('status') not in (None, 'publico') for v in p['videos']):
         print(f"  OMITIDA {p['slug']}: hay videos que no son publicos")
@@ -34,14 +54,17 @@ for p in pages:
     end = text.index('\n---', 4)
     front, rest = text[4:end], text[end:]
 
-    videos = [{'driveId': v['driveId'], 'label': v['label']} for v in p['videos']]
+    videos = [{'driveId': v['driveId'], 'label': v['label']}
+              for v in p['videos'] if not excluido(p['slug'], v['driveId'])]
+    quitados = len(p['videos']) - len(videos)
     line = 'videos: ' + json.dumps(videos, ensure_ascii=False)
     lines = [l for l in front.split('\n') if not l.startswith('videos:')]
     new = '---\n' + '\n'.join(lines + [line]) + rest
 
     if new != text:
         changed += 1
-        print(f"  {len(videos)} videos  {p['contentFile']}")
+        nota = f'  ({quitados} excluido(s))' if quitados else ''
+        print(f"  {len(videos)} videos  {p['contentFile']}{nota}")
         if WRITE:
             path.write_text(new, encoding='utf-8')
 

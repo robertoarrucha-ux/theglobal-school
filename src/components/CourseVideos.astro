@@ -1,0 +1,45 @@
+---
+// Clases en video de Google Drive, en acordeon: la primera abierta y el resto
+// cerradas. Con loading="lazy", el reproductor de un modulo cerrado no se
+// descarga hasta abrirlo, asi que la pagina solo carga uno al entrar.
+//
+// Lo usan CourseLayout (marca oscura, estilos en marketplace.css) y
+// ArticleLayout (editorial clara, estilos en global.css). Por eso este
+// componente lleva solo marcado y ningun estilo propio: cada hoja lo viste a su
+// manera, y el HTML de los cursos es el mismo que cuando el bloque estaba
+// escrito dentro de CourseLayout.
+import { LANG } from '../lib/site';
+
+interface Props {
+  videos: { driveId: string; label?: string | null }[];
+  title: string;
+}
+const { videos = [], title } = Astro.props;
+const L = LANG === 'es';
+---
+{videos.length > 0 && (
+  <div class="course-videos">
+    <h2 class="course-about-h">🎬 {L ? 'Clases del curso' : 'Course lessons'}</h2>
+    <div class="xp-accordions">
+      {videos.map((v, i) => {
+        const label = v.label || (L ? `Clase ${i + 1}` : `Lesson ${i + 1}`);
+        return (
+          <details class="acc" open={i === 0}>
+            <summary>{label}<span class="acc-icon" aria-hidden="true"></span></summary>
+            <div class="acc-body">
+              <div class="cv-frame">
+                <iframe
+                  src={`https://drive.google.com/file/d/${v.driveId}/preview`}
+                  title={`${title}: ${label}`}
+                  loading="lazy"
+                  allow="autoplay; fullscreen"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+          </details>
+        );
+      })}
+    </div>
+  </div>
+)}

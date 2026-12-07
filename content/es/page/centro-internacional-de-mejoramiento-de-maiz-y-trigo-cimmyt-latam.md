@@ -13,6 +13,7 @@ hero: "/media/2023/11/BRAM-GOVAERTS-trans.webp"
 targetKeyword: ""
 sourceUrl: "https://es.theglobal.school/centro-internacional-de-mejoramiento-de-maiz-y-trigo-cimmyt-latam/"
 images: ["/media/2023/11/BRAM-GOVAERTS-trans.webp", "/media/2023/06/Logo-Transparent-The-Global-School-for-New-Leadeship-300x87.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1-150x150.webp", "/media/2019/06/Liz-Marcela-Summit-circle-cropped-150x150.webp", "/media/2019/06/Irma-Murillo-leaders-circle-cropped-150x150.webp", "/media/2020/07/Billy-crop-circle-150x150.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2019/10/FDA-logo.webp", "/media/2023/04/vienna.school-logo-webp.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2023/04/Impact-Hub-Vienna-Logo-webp.webp"]
+videos: [{"driveId": "1PL-DCHWrJXddPHtcYS_AAFVj0uOmyocw", "label": "Módulo 1"}, {"driveId": "159l_LDLUZHSOOM25-imsirYxtFyhwCGt", "label": "Módulo 2"}, {"driveId": "1hlLi5xz3lLZuERuZQhdMES1iEW6ULyYV", "label": "Módulo 3"}]
 ---
 # Liderazgo del campo a la mesa
 

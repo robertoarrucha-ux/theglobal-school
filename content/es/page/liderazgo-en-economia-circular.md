@@ -13,6 +13,7 @@ hero: "/media/2023/10/Carlos-Limpias-ATRANS.webp"
 targetKeyword: ""
 sourceUrl: "https://es.theglobal.school/liderazgo-en-economia-circular/"
 images: ["/media/2023/10/Carlos-Limpias-ATRANS.webp", "/media/2023/06/Logo-Transparent-The-Global-School-for-New-Leadeship-300x87.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1-150x150.webp", "/media/2019/06/Liz-Marcela-Summit-circle-cropped-150x150.webp", "/media/2019/06/Irma-Murillo-leaders-circle-cropped-150x150.webp", "/media/2020/07/Billy-crop-circle-150x150.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2019/10/FDA-logo.webp", "/media/2023/04/vienna.school-logo-webp.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2023/04/Impact-Hub-Vienna-Logo-webp.webp"]
+videos: [{"driveId": "1O6l-quww6-0Jm4c04TTK14R7hdpPY81q", "label": "Módulo 1"}, {"driveId": "1vGl9q0T0ZKYyyRHZD4RlzWHCQP-MzpPf", "label": "Módulo 2"}, {"driveId": "1dtRDkpNoaaBN-oYSPLwr4wmqms2YYhC8", "label": "Módulo 3"}, {"driveId": "1Lr1oWCvWRunYICdHxUjP5Wue4dvKuW82", "label": "Módulo 4"}]
 ---
 # Liderazgo en Economía Circular
 

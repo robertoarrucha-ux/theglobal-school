@@ -13,6 +13,7 @@ hero: "/media/.webp"
 targetKeyword: ""
 sourceUrl: "https://es.theglobal.school/liderazgo-y-gestion-publica/"
 images: ["/media/.webp", "/media/2023/06/Logo-Transparent-The-Global-School-for-New-Leadeship-300x87.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1-150x150.webp", "/media/2019/06/Liz-Marcela-Summit-circle-cropped-150x150.webp", "/media/2019/06/Irma-Murillo-leaders-circle-cropped-150x150.webp", "/media/2020/07/Billy-crop-circle-150x150.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2019/10/FDA-logo.webp", "/media/2023/04/vienna.school-logo-webp.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2023/04/Impact-Hub-Vienna-Logo-webp.webp"]
+videos: [{"driveId": "1__TYcUOTT_NR3SjjGJlgRmBLBOYVNLQq", "label": "Módulo 1"}, {"driveId": "1E5f1TasgR4y-x77TM47Ub4MjJPE9QCeB", "label": "Módulo 2"}, {"driveId": "151rXGRW94zU_iJx1DzMmyEdGN3OtUx0p", "label": "Módulo 3"}, {"driveId": "1wu24zJtEZdH4wpHPPPXrFY-fAjZf4aea", "label": "Módulo 4"}]
 ---
 # Liderazgo y Gestión Pública
 
