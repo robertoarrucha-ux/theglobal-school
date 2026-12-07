@@ -88,6 +88,6 @@ The repo is on GitHub (`robertoarrucha-ux/theglobal-school`) and hosting deploys
 
 ## Maintenance owed
 
-Runtimes: **done**. Las cinco funciones del proyecto corren en `nodejs22` (verificado con `firebase functions:list`), así que el fin de soporte de Node 20 del 2026-10-30 ya no aplica. El runtime del codebase `theglobal` se declara en `migration/gen_firebase.py`, no a mano en `firebase.json`.
+Runtimes: **done**. Las cinco funciones del proyecto corren en `nodejs22` (verificado con `firebase functions:list`), así que el fin de soporte de Node 20 del 2026-10-30 ya no aplica. El runtime del codebase `theglobal` se declara en `migration/gen_firebase.py`, no a mano en `firebase.json`. El build de CI (`.github/workflows/deploy-marketplace.yml`) también va en Node 22 desde el 7-dic-2026, con `actions/checkout@v7` y `actions/setup-node@v7`, que corren sobre Node 24.
 
 Pendiente: `functions/` usa `firebase-functions` v6 mientras Aliados ya está en v7. No hay fecha límite, pero conviene alinear; el salto de mayor tiene cambios incompatibles, así que hazlo a propósito y despliega con las dos codebases separadas.

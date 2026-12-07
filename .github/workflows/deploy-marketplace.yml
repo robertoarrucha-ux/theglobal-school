@@ -22,11 +22,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      # v7 de las dos acciones: corren sobre Node 24. Las v4 corrian sobre Node 20,
+      # que GitHub marca como obsoleto y fuerza a Node 24 con un aviso en cada run.
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          # Node 22, el mismo que declaran las Cloud Functions (functions/package.json).
+          # Node 20 dejo de tener soporte en abril de 2026.
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
