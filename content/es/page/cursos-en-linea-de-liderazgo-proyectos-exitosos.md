@@ -13,6 +13,7 @@ hero: "/media/2022/10/Obed-Mayoral-Fernandez-Agribest-Latin-American-Leaders-Awa
 targetKeyword: "Cursos en linea de Liderazgo"
 sourceUrl: "https://es.theglobal.school/cursos-en-linea-de-liderazgo-proyectos-exitosos/"
 images: ["/media/2022/10/Obed-Mayoral-Fernandez-Agribest-Latin-American-Leaders-Awards.webp", "/media/2019/05/TRANS-WHITE-Logo-The-Global-School-4-SL.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1-150x150.webp", "/media/2019/06/Liz-Marcela-Summit-circle-cropped-150x150.webp", "/media/2019/06/Irma-Murillo-leaders-circle-cropped-150x150.webp", "/media/2020/07/Billy-crop-circle-150x150.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2019/10/FDA-logo.webp", "/media/2020/05/1991-logo-white.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2019/10/1-Million-Startups-Logo.webp"]
+videos: [{"driveId": "1TF8uH_CODmxHp1k5zaQqMIG15bBOtP6J", "label": "Módulo 1"}, {"driveId": "1wZG2UChn6OUCILX0-FRebDSFwFp-cghm", "label": "Módulo 2"}, {"driveId": "12yLiDojBCQulNcnbzZ7ll4ZyNrst7Ucn", "label": "Módulo 3"}]
 ---
 # Fórmula Vida para el éxito de proyectos
 

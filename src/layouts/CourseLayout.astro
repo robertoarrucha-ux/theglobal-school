@@ -90,6 +90,36 @@ const jsonLd = {
         </aside>
       )}
       <div class="course-main">
+        {/* Clases en video. Mismo acordeon que las fichas de viaje: la primera
+            abierta y el resto cerradas. Con loading="lazy", el reproductor de
+            Drive de un modulo cerrado no se descarga hasta que se abre, asi que
+            la pagina solo carga un reproductor al entrar. */}
+        {d.videos?.length > 0 && (
+          <div class="course-videos">
+            <h2 class="course-about-h">🎬 {L ? 'Clases del curso' : 'Course lessons'}</h2>
+            <div class="xp-accordions">
+              {d.videos.map((v: { driveId: string; label?: string | null }, i: number) => {
+                const label = v.label || (L ? `Clase ${i + 1}` : `Lesson ${i + 1}`);
+                return (
+                  <details class="acc" open={i === 0}>
+                    <summary>{label}<span class="acc-icon" aria-hidden="true"></span></summary>
+                    <div class="acc-body">
+                      <div class="cv-frame">
+                        <iframe
+                          src={`https://drive.google.com/file/d/${v.driveId}/preview`}
+                          title={`${d.title}: ${label}`}
+                          loading="lazy"
+                          allow="autoplay; fullscreen"
+                          allowfullscreen
+                        ></iframe>
+                      </div>
+                    </div>
+                  </details>
+                );
+              })}
+            </div>
+          </div>
+        )}
         {(course?.instructorName || course?.instructorImg) && (
           <div class="course-instructor glass">
             {course.instructorImg && <img src={course.instructorImg} alt={course.instructorName || ''} loading="lazy" />}

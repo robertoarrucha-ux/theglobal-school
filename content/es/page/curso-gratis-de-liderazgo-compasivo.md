@@ -13,6 +13,7 @@ hero: "/media/2022/07/Angela-Kohler-Happynar-Latin-American-Leaders-Awards-Nomin
 targetKeyword: "Curso Gratis de Liderazgo Compasivo"
 sourceUrl: "https://es.theglobal.school/curso-gratis-de-liderazgo-compasivo/"
 images: ["/media/2022/07/Angela-Kohler-Happynar-Latin-American-Leaders-Awards-Nominados-2022.webp", "/media/2019/05/TRANS-WHITE-Logo-The-Global-School-4-SL.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1-150x150.webp", "/media/2019/06/Liz-Marcela-Summit-circle-cropped-150x150.webp", "/media/2019/06/Irma-Murillo-leaders-circle-cropped-150x150.webp", "/media/2020/07/Billy-crop-circle-150x150.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2019/10/FDA-logo.webp", "/media/2020/05/1991-logo-white.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2019/10/1-Million-Startups-Logo.webp"]
+videos: [{"driveId": "1k2E1SBTqZMJi9nTIbfA2ILCvXU97lJqe", "label": "Módulo 1"}, {"driveId": "1Po5FXX6Ewiv5bnvtnbKndVWbwcxuRJ3-", "label": "Módulo 2"}, {"driveId": "1PstZoy3SB660BmV_kaVfrSB4SsF7dJ0l", "label": "Módulo 3"}]
 ---
 # Liderazgo Compasivo
 

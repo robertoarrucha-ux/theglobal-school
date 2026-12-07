@@ -13,6 +13,7 @@ hero: "/media/2023/09/Jose-Javier-Sambito-TRA.webp"
 targetKeyword: ""
 sourceUrl: "https://es.theglobal.school/sambito-curso-de-liderazgo-y-estrategia/"
 images: ["/media/2023/09/Jose-Javier-Sambito-TRA.webp", "/media/2023/06/Logo-Transparent-The-Global-School-for-New-Leadeship-300x87.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1-150x150.webp", "/media/2019/06/Liz-Marcela-Summit-circle-cropped-150x150.webp", "/media/2019/06/Irma-Murillo-leaders-circle-cropped-150x150.webp", "/media/2020/07/Billy-crop-circle-150x150.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2019/10/FDA-logo.webp", "/media/2023/04/vienna.school-logo-webp.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2023/04/Impact-Hub-Vienna-Logo-webp.webp"]
+videos: [{"driveId": "1BSaI_S7FtVGjRIaSdm-AlEPymwEmUj9o", "label": "Módulo 1"}, {"driveId": "1k-qL5ea4qHlE6SKlmJZgJmepe8oL-7yY", "label": "Módulo 2"}]
 ---
 # El negocio de salvar el planeta
 

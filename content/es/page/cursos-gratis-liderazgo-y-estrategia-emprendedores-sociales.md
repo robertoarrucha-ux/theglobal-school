@@ -13,6 +13,7 @@ hero: "/media/2022/10/Juliana-Movilizatorio.webp"
 targetKeyword: "Cursos Gratis de Liderazo y Estrategia para Emprendedores Sociales"
 sourceUrl: "https://es.theglobal.school/cursos-gratis-liderazgo-y-estrategia-emprendedores-sociales/"
 images: ["/media/2022/10/Juliana-Movilizatorio.webp", "/media/2019/05/TRANS-WHITE-Logo-The-Global-School-4-SL.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1-150x150.webp", "/media/2019/06/Liz-Marcela-Summit-circle-cropped-150x150.webp", "/media/2019/06/Irma-Murillo-leaders-circle-cropped-150x150.webp", "/media/2020/07/Billy-crop-circle-150x150.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2019/10/FDA-logo.webp", "/media/2020/05/1991-logo-white.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2019/10/1-Million-Startups-Logo.webp"]
+videos: [{"driveId": "1PcXs-T9FgJuD9W7yc3JFxf1tntb21WY5", "label": "Módulo 1"}, {"driveId": "1YrDYZsCeO8qRc4sBm3Uncqnj-eF1iTQY", "label": "Módulo 2"}, {"driveId": "1FGxBLhbhR_a82i77acDr-2HmgwMyPFIc", "label": "Módulo 3"}, {"driveId": "18O6D42_epqkfLHJdxLhcaRCgA1vYsz0x", "label": "Módulo 4"}]
 ---
 # Liderazgo y Estrategia para Emprendedores Sociales
 

@@ -21,6 +21,13 @@ const seo = z.object({
   // CTA personalizado por página (override del CTA por arquetipo)
   ctaHref: z.string().optional(),
   ctaLabel: z.string().optional(),
+  // Videos de Google Drive de un curso, en orden de modulo. La migracion los
+  // perdio (quito todos los iframes); se recuperaron del export de WordPress con
+  // migration/extract_drive_videos.py. label es la pestana Divi original.
+  videos: z
+    .array(z.object({ driveId: z.string(), label: z.string().nullable().optional() }))
+    .optional()
+    .default([]),
 });
 
 // id = ruta relativa completa (lang/type/slug) para evitar colisiones EN/ES.

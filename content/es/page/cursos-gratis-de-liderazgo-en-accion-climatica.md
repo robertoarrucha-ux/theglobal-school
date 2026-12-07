@@ -13,6 +13,7 @@ hero: "/media/2022/10/Gonzalo-Muñoz-Abogabir-Climate-Champion-Triciclos-Manuia
 targetKeyword: "Cursos Gratis de Liderazgo en Acción Climática"
 sourceUrl: "https://es.theglobal.school/cursos-gratis-de-liderazgo-en-accion-climatica/"
 images: ["/media/2022/10/Gonzalo-Muñoz-Abogabir-Climate-Champion-Triciclos-Manuia-Latin-American-Leaders-Awards.webp", "/media/2019/05/TRANS-WHITE-Logo-The-Global-School-4-SL.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1-150x150.webp", "/media/2019/06/Liz-Marcela-Summit-circle-cropped-150x150.webp", "/media/2019/06/Irma-Murillo-leaders-circle-cropped-150x150.webp", "/media/2020/07/Billy-crop-circle-150x150.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2019/10/FDA-logo.webp", "/media/2020/05/1991-logo-white.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2019/10/1-Million-Startups-Logo.webp"]
+videos: [{"driveId": "1efN1Vbosz__luTLyMrwti9iLMiZgv6e3", "label": "Módulo 1"}, {"driveId": "15cC81rfQNkwnonOGqwIiVYidTN-uWPdh", "label": "Módulo 2"}, {"driveId": "17YI_dOgt3yVjN4wQ6eDOqit7n9_PEHDR", "label": "Módulo 3"}, {"driveId": "1TCU-PM0snkoqpdwmmV2wM4OGQUn7TY3c", "label": "Módulo 4"}]
 ---
 # Curso de Liderazgo en Acción Climática
 

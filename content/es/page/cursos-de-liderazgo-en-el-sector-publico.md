@@ -13,6 +13,7 @@ hero: "/media/2022/10/Mauricio-Vila-Latin-American-Leaders-Awards-1.webp"
 targetKeyword: "Cursos de liderazgo en el sector público"
 sourceUrl: "https://es.theglobal.school/cursos-de-liderazgo-en-el-sector-publico/"
 images: ["/media/2022/10/Mauricio-Vila-Latin-American-Leaders-Awards-1.webp", "/media/2019/05/TRANS-WHITE-Logo-The-Global-School-4-SL.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1-150x150.webp", "/media/2019/06/Liz-Marcela-Summit-circle-cropped-150x150.webp", "/media/2019/06/Irma-Murillo-leaders-circle-cropped-150x150.webp", "/media/2020/07/Billy-crop-circle-150x150.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2019/10/FDA-logo.webp", "/media/2023/04/vienna.school-logo-webp.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2023/04/Impact-Hub-Vienna-Logo-webp.webp"]
+videos: [{"driveId": "1RDz91AQgW_zCwS1hbkmj3U4ZzakEji83", "label": "Módulo 1"}, {"driveId": "14tZB03q4EfBqx7-3YJH8kuwjpHZgc5O6", "label": "Módulo 2"}, {"driveId": "148HCrUBFF3wV3OcG7dTmDf44LcPs3Lq0", "label": "Módulo 3"}, {"driveId": "11FrPWRenTxBVVJfo9wOXSYTcvUPvjIjA", "label": "Módulo 4"}, {"driveId": "1yUBVM_RmeF7c3njqhlq6Nyanq87kgY1g", "label": "Módulo 5"}]
 ---
 # Liderazgo e Innovación en el Sector Público
 

@@ -13,6 +13,7 @@ hero: "/media/2022/10/Jennifer-Schell-Trabaja-Mamá.webp"
 targetKeyword: "Curso Gratis en Liderazgo para Emprendedoras"
 sourceUrl: "https://es.theglobal.school/curso-gratis-en-liderazgo-para-emprendedoras/"
 images: ["/media/2022/10/Jennifer-Schell-Trabaja-Mamá.webp", "/media/2019/05/TRANS-WHITE-Logo-The-Global-School-4-SL.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1-150x150.webp", "/media/2019/06/Liz-Marcela-Summit-circle-cropped-150x150.webp", "/media/2019/06/Irma-Murillo-leaders-circle-cropped-150x150.webp", "/media/2020/07/Billy-crop-circle-150x150.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2019/10/FDA-logo.webp", "/media/2023/04/vienna.school-logo-webp.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2023/04/Impact-Hub-Vienna-Logo-webp.webp"]
+videos: [{"driveId": "1FLZasp9V_6FBKkEoOUpDqeraN0s2490Q", "label": "Módulo 1"}, {"driveId": "1R6nNCsU7ZoEBHcstZhQK0EIbPon-hs48", "label": "Módulo 2"}]
 ---
 # Plan para Emprender con Éxito
 

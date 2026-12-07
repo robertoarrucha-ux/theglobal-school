@@ -13,6 +13,7 @@ hero: "/media/2021/12/Alejandro-Profile-PIC-CROP-350.webp"
 targetKeyword: "Masterclass Liderazgo Organizacional"
 sourceUrl: "https://es.theglobal.school/masterclass-liderazgo-organizacional/"
 images: ["/media/2021/12/Alejandro-Profile-PIC-CROP-350.webp", "/media/2019/05/TRANS-WHITE-Logo-The-Global-School-4-SL.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1-150x150.webp", "/media/2019/06/Liz-Marcela-Summit-circle-cropped-150x150.webp", "/media/2019/06/Irma-Murillo-leaders-circle-cropped-150x150.webp", "/media/2020/07/Billy-crop-circle-150x150.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2019/10/FDA-logo.webp", "/media/2020/05/1991-logo-white.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2019/10/1-Million-Startups-Logo.webp"]
+videos: [{"driveId": "1COnxo2Wa2_aHQ3BL-NGMZeTgbW3NdM1P", "label": "Módulo 1"}, {"driveId": "1C72WQDVccbq0TSJSNc5EDXnaCBkh3wbW", "label": "Módulo 2"}, {"driveId": "1dQ42YyGaYu6evjDNkOuqKMs8rP1zUkSB", "label": "Módulo 3"}]
 ---
 # Liderazgo Organizacional en tiempos de cambio
 

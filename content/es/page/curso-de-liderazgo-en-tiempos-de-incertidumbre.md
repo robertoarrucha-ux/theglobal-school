@@ -13,6 +13,7 @@ hero: "/media/2022/10/Gabriela-Rocha-Laboratoria-Latin-American-Leaders-Awards.w
 targetKeyword: "Curso de Liderazgo en tiempos de incertidumbre"
 sourceUrl: "https://es.theglobal.school/curso-de-liderazgo-en-tiempos-de-incertidumbre/"
 images: ["/media/2022/10/Gabriela-Rocha-Laboratoria-Latin-American-Leaders-Awards.webp", "/media/2019/05/TRANS-WHITE-Logo-The-Global-School-4-SL.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1-150x150.webp", "/media/2019/06/Liz-Marcela-Summit-circle-cropped-150x150.webp", "/media/2019/06/Irma-Murillo-leaders-circle-cropped-150x150.webp", "/media/2020/07/Billy-crop-circle-150x150.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2019/10/FDA-logo.webp", "/media/2020/05/1991-logo-white.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2019/10/1-Million-Startups-Logo.webp"]
+videos: [{"driveId": "1rrmGAWb-FO55hcqAYcs7ba5SwNqje30b", "label": "Módulo 1"}, {"driveId": "1gUyYrma49SiyMdyDvrdL2FPLo6cBx4Ag", "label": "Módulo 2"}, {"driveId": "1AzD_U7MHO_prScKdudYJcUmKkyxBZqJR", "label": "Módulo 3"}, {"driveId": "1USffqCPEOLI5-j0I3fgkSzVdq356q-im", "label": "Módulo 4"}]
 ---
 # Liderazgo en Tiempos de Incertidumbre
 
