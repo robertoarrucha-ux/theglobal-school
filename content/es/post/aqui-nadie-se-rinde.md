@@ -9,17 +9,17 @@ date: "2023-11-30 16:52:30"
 canonical: "https://es.theglobal.school/aqui-nadie-se-rinde/"
 ogTitle: "Aqui nadie se rinde - The New Global School"
 ogImage: "/media/2023/11/AQUI-NADIE-SE-RINDE-AC.webp"
-hero: "/media/.webp"
+hero: "/media/2023/11/Laura-Vidales-trans.webp"
 targetKeyword: ""
 sourceUrl: "https://es.theglobal.school/aqui-nadie-se-rinde/"
-images: ["/media/.webp", "/media/2023/06/Logo-Transparent-The-Global-School-for-New-Leadeship-300x87.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1-150x150.webp", "/media/2019/06/Liz-Marcela-Summit-circle-cropped-150x150.webp", "/media/2019/06/Irma-Murillo-leaders-circle-cropped-150x150.webp", "/media/2020/07/Billy-crop-circle-150x150.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2019/10/FDA-logo.webp", "/media/2023/04/vienna.school-logo-webp.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2023/04/Impact-Hub-Vienna-Logo-webp.webp"]
+images: ["/media/2023/11/Laura-Vidales-trans.webp", "/media/2023/06/Logo-Transparent-The-Global-School-for-New-Leadeship-300x87.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1-150x150.webp", "/media/2019/06/Liz-Marcela-Summit-circle-cropped-150x150.webp", "/media/2019/06/Irma-Murillo-leaders-circle-cropped-150x150.webp", "/media/2020/07/Billy-crop-circle-150x150.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2019/10/FDA-logo.webp", "/media/2023/04/vienna.school-logo-webp.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2023/04/Impact-Hub-Vienna-Logo-webp.webp"]
 videos: [{"driveId": "1ScdmTstwC75t3h5O7gWfZMSupvddjQ9q", "label": "Módulo 1"}, {"driveId": "1DapBjdcEtZhE50dYmN2VSp2t8rZp7vYF", "label": "Módulo 2"}, {"driveId": "1zA2MTGm_bsi7ushj4RMzloM_e9pFX4M3", "label": "Módulo 3"}]
 ---
 # Liderazgo y Sociedad Civil
 
 Cursos de Liderazgo y Estrategia
 
-![Lura Vidales Aqui Nadie Se Rinde](/media/.webp "Lura Vidales Aqui Nadie Se Rinde")
+![Laura Vidales Aqui Nadie Se Rinde](/media/2023/11/Laura-Vidales-trans.webp "Laura Vidales Aqui Nadie Se Rinde")
 
 ## Laura Vidales
 

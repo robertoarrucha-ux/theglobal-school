@@ -12,7 +12,7 @@ ogImage: "/media/2024/02/The-New-Global-School.webp"
 hero: "/media/2023/11/Carlos-Jara-TRAN.webp"
 targetKeyword: ""
 sourceUrl: "https://es.theglobal.school/premiados-2023-latin-american-leaders-awards/"
-images: ["/media/2023/11/Carlos-Jara-TRAN.webp", "/media/2023/10/Carlos-Limpias-ATRANS.webp", "/media/.webp", "/media/2023/11/Camila-Cooper-transp.webp", "/media/2023/10/Ana-Baiadi-CAF-TRAN.webp", "/media/2023/10/Dario-Ibarguengoitia-Latin-American-Leaders-Awards.webp", "/media/2023/09/Jose-Javier-Sambito-TRA.webp", "/media/2023/09/BIANCA-DAGER-El-liderazgo-de-reconocer-el-liderazgo.webp", "/media/2023/12/Erika-Pireles-RESAMA.webp", "/media/.webp", "/media/2023/10/Tequila-Inteligente-Federico.webp", "/media/2023/12/11.webp", "/media/2023/12/Daniela-Hernandez-Earth-Life-University.webp", "/media/2023/12/4.webp", "/media/2023/12/10.webp", "/media/2023/12/7.webp", "/media/2023/06/Logo-Transparent-black-The-Global-School-for-New-Leadeship-scaled.webp", "/media/2022/02/Bank-Ki-Moon-Logo_525_1-Logo.webp", "/media/2022/10/LAI-Logo.webp", "/media/2023/08/Vienna-School-Logo-New-black.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2022/11/MDV_Logo_RGB_white_red.webp", "/media/2022/04/Programas-The-Global-School-SMAL.webp", "/media/2022/10/Viena-Latin-American-Leaders-Awards.webp"]
+images: ["/media/2023/11/Carlos-Jara-TRAN.webp", "/media/2023/10/Carlos-Limpias-ATRANS.webp", "/media/2023/10/Sandra-Avellaneda-tran.webp", "/media/2023/11/Camila-Cooper-transp.webp", "/media/2023/10/Ana-Baiadi-CAF-TRAN.webp", "/media/2023/10/Dario-Ibarguengoitia-Latin-American-Leaders-Awards.webp", "/media/2023/09/Jose-Javier-Sambito-TRA.webp", "/media/2023/09/BIANCA-DAGER-El-liderazgo-de-reconocer-el-liderazgo.webp", "/media/2023/12/Erika-Pireles-RESAMA.webp", "/media/2023/11/Laura-Vidales-trans.webp", "/media/2023/10/Tequila-Inteligente-Federico.webp", "/media/2023/12/11.webp", "/media/2023/12/Daniela-Hernandez-Earth-Life-University.webp", "/media/2023/12/4.webp", "/media/2023/12/10.webp", "/media/2023/12/7.webp", "/media/2023/06/Logo-Transparent-black-The-Global-School-for-New-Leadeship-scaled.webp", "/media/2022/02/Bank-Ki-Moon-Logo_525_1-Logo.webp", "/media/2022/10/LAI-Logo.webp", "/media/2023/08/Vienna-School-Logo-New-black.webp", "/media/2022/12/Vienna-Business-Agency-LOGO-2.webp", "/media/2022/11/MDV_Logo_RGB_white_red.webp", "/media/2022/04/Programas-The-Global-School-SMAL.webp", "/media/2022/10/Viena-Latin-American-Leaders-Awards.webp"]
 ---
 # Premiados Latin American Leaders Awards 2023
 
@@ -30,7 +30,7 @@ EMPACAR
 
 *Bolivia*
 
-[![Liderazgo y Gestión Pública Sandra Avellaneda](/media/.webp "Liderazgo y Gestión Pública Sandra Avellaneda")](https://es.theglobal.school/liderazgo-y-gestion-publica/)
+[![Liderazgo y Gestión Pública Sandra Avellaneda](/media/2023/10/Sandra-Avellaneda-tran.webp "Liderazgo y Gestión Pública Sandra Avellaneda")](https://es.theglobal.school/liderazgo-y-gestion-publica/)
 
 Academia de la Gestión Pública
 
@@ -68,7 +68,7 @@ Premios Verdes América Latina
 Red Sudamericana de Migraciones Ambientales  
 *Brasil*
 
-[![Lura Vidales Aqui Nadie Se Rinde](/media/.webp "Lura Vidales Aqui Nadie Se Rinde")](https://es.theglobal.school/aqui-nadie-se-rinde/)
+[![Laura Vidales Aqui Nadie Se Rinde](/media/2023/11/Laura-Vidales-trans.webp "Laura Vidales Aqui Nadie Se Rinde")](https://es.theglobal.school/aqui-nadie-se-rinde/)
 
 Aqui Nadie se Rinde AC
 
