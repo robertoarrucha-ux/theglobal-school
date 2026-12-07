@@ -4,6 +4,7 @@
 import MarketplaceLayout from './MarketplaceLayout.astro';
 import AwardsNote from '../components/AwardsNote.astro';
 import { LANG } from '../lib/site';
+import { socialImage } from '../lib/og';
 import { marked } from 'marked';
 import type { InstitutionalParse } from '../lib/institutional';
 
@@ -44,7 +45,7 @@ const jsonLd = {
   ...(inst?.team?.length ? { employee: inst.team.map((t) => ({ '@type': 'Person', name: t.name, jobTitle: t.role })) } : {}),
 };
 ---
-<MarketplaceLayout title={d.seoTitle || d.title} description={d.description} canonical={d.canonical} ogImage={d.hero}>
+<MarketplaceLayout title={d.seoTitle || d.title} description={d.description} canonical={d.canonical} ogImage={socialImage(d)}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <section class="xp-detail-hero pd-hero">

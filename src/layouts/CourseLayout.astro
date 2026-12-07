@@ -4,6 +4,7 @@
 import MarketplaceLayout from './MarketplaceLayout.astro';
 import CourseVideos from '../components/CourseVideos.astro';
 import { LANG } from '../lib/site';
+import { socialImage } from '../lib/og';
 import type { CourseParse } from '../lib/courses';
 import { marked } from 'marked';
 
@@ -43,7 +44,7 @@ const jsonLd = {
   ...(free ? { isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', category: 'Free' } } : {}),
 };
 ---
-<MarketplaceLayout title={d.seoTitle || d.title} description={d.description} canonical={d.canonical} ogImage={d.hero}>
+<MarketplaceLayout title={d.seoTitle || d.title} description={d.description} canonical={d.canonical} ogImage={socialImage(d)}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <section class="xp-detail-hero pd-hero course-hero">

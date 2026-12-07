@@ -3,6 +3,7 @@ import BaseLayout from './BaseLayout.astro';
 import AwardsNote from '../components/AwardsNote.astro';
 import CourseVideos from '../components/CourseVideos.astro';
 import { LANG } from '../lib/site';
+import { socialImage } from '../lib/og';
 
 const { data: d, readingTime, related = [], isAward = false } = Astro.props;
 const L = LANG === 'es';
@@ -25,7 +26,7 @@ const jsonLd = {
   mainEntityOfPage: d.canonical || Astro.url.href,
 };
 ---
-<BaseLayout title={d.seoTitle || d.title} description={d.description} canonical={d.canonical} ogImage={d.hero}>
+<BaseLayout title={d.seoTitle || d.title} description={d.description} canonical={d.canonical} ogImage={socialImage(d)}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <article class="article-page">

@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import AwardsNote from '../components/AwardsNote.astro';
 import { LANG } from '../lib/site';
+import { socialImage } from '../lib/og';
 
 // Plantilla de página consciente del ARQUETIPO (institucional, programa, perfil, legal...).
 const { data: d, archetype = 'Institucional', isAward = false } = Astro.props;
@@ -37,7 +38,7 @@ const jsonLd = {
   publisher: { '@type': 'Organization', name: 'The New Global School' },
 };
 ---
-<BaseLayout title={d.seoTitle || d.title} description={d.description} canonical={d.canonical} ogImage={d.hero}>
+<BaseLayout title={d.seoTitle || d.title} description={d.description} canonical={d.canonical} ogImage={socialImage(d)}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <section class="page-hero">
