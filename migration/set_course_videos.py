@@ -27,9 +27,17 @@ pages = json.loads((ROOT / 'migration' / 'drive_videos.json').read_text(encoding
 # quito ese primer video: en todas aparece antes del Modulo 1 propio del curso.
 FRUTO_BENDITO = '1B6ktmeUcDZl-RRTtx8Agd7lmZqEhsAzA'
 FRUTO_BENDITO_ORIGEN = 'liderazgo-desde-la-cuna-curso'
-# En malegarcia, el Modulo 2 es "Eva Robles (2).mp4", de otra instructora. Su
-# propio Modulo 2 no esta en el export, asi que ese hueco queda vacio.
-EXCLUIR = {('malegarcia', '120hyvTHsHzlf344L99F2Yow5A7L76QCi')}
+EXCLUIR = set()
+
+# Videos equivocados que se cambian por el correcto en la misma posicion, asi
+# conservan su etiqueta de modulo.
+#
+# En malegarcia, el Modulo 2 era "Eva Robles (2).mp4", de otra instructora. El
+# suyo, "MALE GARCIA (2).mp4", no estaba en el export de WordPress; el usuario
+# lo paso el 7-dic-2026 y se comprobo que es publico.
+SUSTITUIR = {
+    ('malegarcia', '120hyvTHsHzlf344L99F2Yow5A7L76QCi'): '1d4QBHE4d_Ry_6Wqw_X9bWLX2aEqL_zNI',
+}
 
 
 def excluido(slug, fid):
@@ -54,7 +62,7 @@ for p in pages:
     end = text.index('\n---', 4)
     front, rest = text[4:end], text[end:]
 
-    videos = [{'driveId': v['driveId'], 'label': v['label']}
+    videos = [{'driveId': SUSTITUIR.get((p['slug'], v['driveId']), v['driveId']), 'label': v['label']}
               for v in p['videos'] if not excluido(p['slug'], v['driveId'])]
     quitados = len(p['videos']) - len(videos)
     line = 'videos: ' + json.dumps(videos, ensure_ascii=False)
