@@ -1,5 +1,5 @@
 ---
-title: "<strong>Liderazgo Público para la Acción Climática</strong>"
+title: "Liderazgo Público para la Acción Climática"
 seoTitle: "Liderazgo Público para la Acción Climática"
 description: "Liderazgo Público para la Acción Climática. Dictado por Ligia Castro de Doens, Directora de Cambio Climática del Gobierno de Panamá."
 slug: "liderazgo-publico-para-la-accion-climatica"

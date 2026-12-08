@@ -5,6 +5,7 @@ import MarketplaceLayout from './MarketplaceLayout.astro';
 import CourseVideos from '../components/CourseVideos.astro';
 import { LANG } from '../lib/site';
 import { socialImage } from '../lib/og';
+import { CATALOG_SLUG, MASTERCLASSES, premiumLabel, premiumNote, premiumWhatsApp } from '../lib/academy';
 import type { CourseParse } from '../lib/courses';
 import { marked } from 'marked';
 
@@ -15,16 +16,26 @@ const isCatalog = course?.kind === 'catalog';
 const hasSyllabus = (course?.modules?.length || 0) >= 2;
 const aboutHtml = course?.aboutMarkdown ? marked.parse(course.aboutMarkdown, { breaks: true }) : '';
 
-const free = /gratis|gratuito|free/i.test(`${d.title} ${d.description || ''}`);
+// Vitrina de Premium (lib/academy.ts): una masterclass con video muestra gratis
+// el Modulo 1 y pone con candado el resto; su catalogo tambien lleva el boton.
+const nVideos = Array.isArray(d.videos) ? d.videos.length : 0;
+const masterclass = !isCatalog && nVideos > 1;
+const academyCatalog = isCatalog && d.slug === CATALOG_SLUG;
+const premium = masterclass || academyCatalog;
+const others = MASTERCLASSES > 1 ? MASTERCLASSES - 1 : 0;
+
+const free = !premium && /gratis|gratuito|free/i.test(`${d.title} ${d.description || ''}`);
 const badge = isCatalog
-  ? (L ? 'Cursos en línea' : 'Online courses')
+  ? (academyCatalog ? (L ? 'Masterclasses en línea' : 'Online masterclasses') : (L ? 'Cursos en línea' : 'Online courses'))
+  : masterclass ? (L ? 'Masterclass en línea' : 'Online masterclass')
   : free ? (L ? 'Curso gratuito' : 'Free course') : (L ? 'Curso en línea' : 'Online course');
 
-const enrollHref = d.ctaHref || contactHref;
-const enrollLabel = d.ctaLabel || (free
+const enrollHref = premium ? premiumWhatsApp(LANG, isCatalog ? undefined : d.title) : (d.ctaHref || contactHref);
+const enrollLabel = premium ? premiumLabel(LANG) : (d.ctaLabel || (free
   ? (L ? 'Solicita acceso gratuito' : 'Request free access')
-  : (L ? 'Solicita información' : 'Request information'));
+  : (L ? 'Solicita información' : 'Request information')));
 const enrollExternal = /^https?:\/\//.test(enrollHref);
+const enrollAttrs = enrollExternal ? { rel: 'noopener', target: '_blank' } : {};
 
 const chips = [
   free ? (L ? '⭐ Acceso gratuito' : '⭐ Free access') : null,
@@ -33,14 +44,28 @@ const chips = [
   course?.modules?.length ? (L ? `📦 ${course.modules.length} módulos` : `📦 ${course.modules.length} modules`) : null,
 ].filter(Boolean) as string[];
 
+// El texto de la banda final: el destino primero, luego el boton.
+const ctaText = masterclass
+  ? (others
+    ? (L ? `Termina este curso y sigue con ${others} masterclasses más, a tu ritmo durante un año.` : `Finish this course and keep going with ${others} more masterclasses, at your own pace for a year.`)
+    : (L ? 'Termina este curso a tu ritmo, durante un año.' : 'Finish this course at your own pace, for a year.'))
+  : academyCatalog
+    ? (L
+      ? `El Módulo 1 de cada masterclass es gratis. Con el acceso completo ves ${MASTERCLASSES ? `las ${MASTERCLASSES}` : 'todas'} enteras, a tu ritmo durante un año.`
+      : `Module 1 of every masterclass is free. Full access gives you ${MASTERCLASSES ? `all ${MASTERCLASSES}` : 'all'} of them, at your own pace for a year.`)
+  : free
+    ? (L ? '¿Listo para empezar? Accede gratis a este curso.' : 'Ready to start? Get free access to this course.')
+    : (L ? '¿Te interesa este curso? Escríbenos y te damos los detalles.' : 'Interested in this course? Contact us for the details.');
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Course',
-  name: d.title,
+  name: String(d.title || '').replace(/<[^>]+>/g, ''),
   description: d.description,
   inLanguage: d.lang,
   provider: { '@type': 'Organization', name: 'The New Global School', sameAs: 'https://theglobal.school' },
   ...(course?.instructorName ? { instructor: { '@type': 'Person', name: course.instructorName } } : {}),
+  ...(masterclass ? { offers: { '@type': 'Offer', category: 'Partially Free' } } : {}),
   ...(free ? { isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', category: 'Free' } } : {}),
 };
 ---
@@ -55,10 +80,21 @@ const jsonLd = {
       {d.description && <p style="color:var(--txt-soft);max-width:660px">{d.description}</p>}
       {!isCatalog && (
         <div class="course-actions">
-          <a class="btn-primary" href={enrollHref} {...(enrollExternal ? { rel: 'noopener', target: '_blank' } : {})}>{enrollLabel}</a>
+          <a class="btn-primary" href={enrollHref} {...enrollAttrs}>{enrollLabel}</a>
+          {masterclass && <a class="btn-ghost" href="#clases">{L ? '▶ Ver el Módulo 1 gratis' : '▶ Watch Module 1 free'}</a>}
           {chips.length > 0 && (
             <ul class="course-chips">{chips.map((c) => <li>{c}</li>)}</ul>
           )}
+        </div>
+      )}
+      {academyCatalog && (
+        <div class="course-actions">
+          <a class="btn-primary" href={enrollHref} {...enrollAttrs}>{enrollLabel}</a>
+          <ul class="course-chips">
+            <li>{L ? '🎁 Módulo 1 gratis en cada una' : '🎁 Module 1 free in each'}</li>
+            <li>{L ? '💻 En línea' : '💻 Online'}</li>
+            <li>{L ? '🕐 A tu ritmo' : '🕐 Self-paced'}</li>
+          </ul>
         </div>
       )}
     </div>
@@ -88,7 +124,7 @@ const jsonLd = {
         <aside class="course-syllabus glass">
           <h2>🎓 {L ? 'Contenido del curso' : 'Course content'}</h2>
           <ol>{course.modules.map((m) => <li>{m}</li>)}</ol>
-          <a class="btn-primary" href={enrollHref} {...(enrollExternal ? { rel: 'noopener', target: '_blank' } : {})}>{enrollLabel}</a>
+          <a class="btn-primary" href={enrollHref} {...enrollAttrs}>{enrollLabel}</a>
         </aside>
       )}
       <div class="course-main">
@@ -113,14 +149,13 @@ const jsonLd = {
     </section>
   )}
 
-  {!isCatalog && (
+  {(!isCatalog || academyCatalog) && (
     <section class="band band-cream">
     <div class="mkt-wrap">
       <div class="pd-cta glass">
-        <p>{free
-          ? (L ? '¿Listo para empezar? Accede gratis a este curso.' : 'Ready to start? Get free access to this course.')
-          : (L ? '¿Te interesa este curso? Escríbenos y te damos los detalles.' : 'Interested in this course? Contact us for the details.')}</p>
-        <a class="btn-primary" href={enrollHref} {...(enrollExternal ? { rel: 'noopener', target: '_blank' } : {})}>{enrollLabel}</a>
+        <p>{ctaText}</p>
+        <a class="btn-primary" href={enrollHref} {...enrollAttrs}>{enrollLabel}</a>
+        {premium && <p class="pd-cta-note">{premiumNote(LANG)}</p>}
       </div>
     </div>
     </section>

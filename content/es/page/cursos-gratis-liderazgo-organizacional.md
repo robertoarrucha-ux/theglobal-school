@@ -1,13 +1,13 @@
 ---
-title: "Cursos Gratis de Liderazgo y Estrategia"
-seoTitle: "Cursos Gratis de Liderazgo y Estrategia"
-description: "Liderazgo Organizacional en tiempos de Cambio Actualizado. Cursos Gratis de Liderazgo y Estrategia & Cursos en línea Gratis."
+title: "Cursos de Liderazgo y Estrategia"
+seoTitle: "Cursos de Liderazgo y Estrategia, Módulo 1 gratis"
+description: "Liderazgo Organizacional en tiempos de cambio. Cursos de liderazgo y estrategia en línea, con el Módulo 1 gratis."
 slug: "cursos-gratis-liderazgo-organizacional"
 lang: "es"
 type: "page"
 date: "2023-03-29 13:26:51"
 canonical: "https://es.theglobal.school/cursos-gratis-liderazgo-organizacional/"
-ogTitle: "Cursos Gratis de Liderazgo y Estrategia"
+ogTitle: "Cursos de Liderazgo y Estrategia"
 ogImage: "/media/2023/03/Liderazgo-banner-curso-Alejandro-1024x576.webp"
 hero: "/media/2021/12/Alejandro-Profile-PIC-CROP-350.webp"
 targetKeyword: "Cursos Gratis de Liderazgo y Estrategia"
@@ -17,7 +17,7 @@ videos: [{"driveId": "1COnxo2Wa2_aHQ3BL-NGMZeTgbW3NdM1P", "label": "Módulo 1"},
 ---
 # Liderazgo Organizacional en tiempos de cambio
 
-Cursos Gratis de Liderazgo y Estrategia
+Cursos de Liderazgo y Estrategia
 
 ![Alejandro Rodriguez - The Global School for Social Leaders](/media/2021/12/Alejandro-Profile-PIC-CROP-350.webp "Alejandro Rodriguez - The Global School for Social Leaders")
 
@@ -147,7 +147,7 @@ Billy Batware
 
 Academia Regional de las Naciones Unidas
 
-## Cursos Gratis de Liderazgo y Estrategia Recomendado por
+## Cursos de Liderazgo y Estrategia Recomendado por
 
 ![](/media/2022/12/Vienna-Business-Agency-LOGO-2.webp "Vienna-Business-Agency-LOGO")
 

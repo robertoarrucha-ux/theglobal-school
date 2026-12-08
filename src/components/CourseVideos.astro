@@ -1,14 +1,16 @@
 ---
-// Clases en video de Google Drive, en acordeon: la primera abierta y el resto
-// cerradas. Con loading="lazy", el reproductor de un modulo cerrado no se
-// descarga hasta abrirlo, asi que la pagina solo carga uno al entrar.
+// Clases en video de Google Drive. Desde el 7-dic-2026 es una vitrina: el
+// Modulo 1 se ve gratis aqui, en acordeon abierto, y los modulos 2 en adelante
+// salen con candado y llevan al acceso completo con Premium de Pro-Latam (ver
+// lib/academy.ts). El enlace de Drive de un modulo con candado NUNCA se escribe
+// en la pagina: solo su nombre.
 //
 // Lo usan CourseLayout (marca oscura, estilos en marketplace.css) y
 // ArticleLayout (editorial clara, estilos en global.css). Por eso este
 // componente lleva solo marcado y ningun estilo propio: cada hoja lo viste a su
-// manera, y el HTML de los cursos es el mismo que cuando el bloque estaba
-// escrito dentro de CourseLayout.
+// manera.
 import { LANG } from '../lib/site';
+import { MASTERCLASSES, premiumLabel, premiumNote, premiumWhatsApp } from '../lib/academy';
 
 interface Props {
   videos: { driveId: string; label?: string | null }[];
@@ -16,30 +18,55 @@ interface Props {
 }
 const { videos = [], title } = Astro.props;
 const L = LANG === 'es';
+const labelOf = (v: { label?: string | null }, i: number) => v.label || (L ? `Clase ${i + 1}` : `Lesson ${i + 1}`);
+const [free, ...locked] = videos;
+const freeLabel = free ? labelOf(free, 0) : '';
+const others = MASTERCLASSES > 1 ? MASTERCLASSES - 1 : 0;
+const range = locked.length === 1
+  ? (L ? 'el módulo que falta' : 'the remaining module')
+  : (L ? `los ${locked.length} módulos que faltan` : `the ${locked.length} remaining modules`);
+const heading = others
+  ? (L ? `Termina este curso y sigue con ${others} masterclasses más` : `Finish this course and keep going with ${others} more masterclasses`)
+  : (L ? 'Termina este curso' : 'Finish this course');
+const lead = L
+  ? `Con Premium de Pro-Latam abres ${range} y el catálogo completo de liderazgo y estrategia, para verlo a tu ritmo durante un año en la Academia de la Red Pro-Latam.`
+  : `Pro-Latam Premium unlocks ${range} and the full leadership and strategy catalog, to watch at your own pace for a year in the Pro-Latam Network Academy. The masterclasses are in Spanish.`;
 ---
-{videos.length > 0 && (
-  <div class="course-videos">
+{free && (
+  <div class="course-videos" id="clases">
     <h2 class="course-about-h">🎬 {L ? 'Clases del curso' : 'Course lessons'}</h2>
     <div class="xp-accordions">
-      {videos.map((v, i) => {
-        const label = v.label || (L ? `Clase ${i + 1}` : `Lesson ${i + 1}`);
-        return (
-          <details class="acc" open={i === 0}>
-            <summary>{label}<span class="acc-icon" aria-hidden="true"></span></summary>
-            <div class="acc-body">
-              <div class="cv-frame">
-                <iframe
-                  src={`https://drive.google.com/file/d/${v.driveId}/preview`}
-                  title={`${title}: ${label}`}
-                  loading="lazy"
-                  allow="autoplay; fullscreen"
-                  allowfullscreen
-                ></iframe>
-              </div>
-            </div>
-          </details>
-        );
-      })}
+      <details class="acc" open>
+        <summary>
+          <span class="cv-title">{freeLabel}{locked.length > 0 && <span class="cv-free">{L ? 'Gratis' : 'Free'}</span>}</span>
+          <span class="acc-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="acc-body">
+          <div class="cv-frame">
+            <iframe
+              src={`https://drive.google.com/file/d/${free.driveId}/preview`}
+              title={`${title}: ${freeLabel}`}
+              loading="lazy"
+              allow="autoplay; fullscreen"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </details>
+      {locked.map((v, i) => (
+        <a class="cv-locked" href="#acceso-completo">
+          <span class="cv-title">{labelOf(v, i + 1)}</span>
+          <span class="cv-lock"><span aria-hidden="true">🔒</span> {L ? 'Acceso completo' : 'Full access'}</span>
+        </a>
+      ))}
     </div>
+    {locked.length > 0 && (
+      <div class="cv-unlock" id="acceso-completo">
+        <p class="cv-unlock-h">{heading}</p>
+        <p class="cv-unlock-p">{lead}</p>
+        <a class="btn-primary cv-unlock-btn" href={premiumWhatsApp(LANG, title)} rel="noopener" target="_blank">{premiumLabel(LANG)}</a>
+        <p class="cv-unlock-note">{premiumNote(LANG)}</p>
+      </div>
+    )}
   </div>
 )}

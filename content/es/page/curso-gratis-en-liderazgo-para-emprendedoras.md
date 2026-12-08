@@ -1,13 +1,13 @@
 ---
-title: "Curso Gratis en Liderazgo para Emprendedoras"
-seoTitle: "Curso Gratis en Liderazgo para Emprendedoras"
-description: "Curso Gratis en Liderazgo para Emprendedoras. Impartido por Jennifer Schell, CEO de trabaja mamá. Cursos de Liderazgo y Estrategia"
+title: "Curso de Liderazgo para Emprendedoras"
+seoTitle: "Curso de Liderazgo para Emprendedoras, Módulo 1 gratis"
+description: "Curso de Liderazgo para Emprendedoras, impartido por Jennifer Schell, CEO de trabaja mamá. El Módulo 1 es gratis."
 slug: "curso-gratis-en-liderazgo-para-emprendedoras"
 lang: "es"
 type: "page"
 date: "2023-05-01 14:51:27"
 canonical: "https://es.theglobal.school/curso-gratis-en-liderazgo-para-emprendedoras/"
-ogTitle: "Curso Gratis en Liderazgo para Emprendedoras"
+ogTitle: "Curso de Liderazgo para Emprendedoras"
 ogImage: "/media/2023/05/Curso-Gratis-en-Liderazgo-para-Emprendedoras-1024x576.webp"
 hero: "/media/2022/10/Jennifer-Schell-Trabaja-Mamá.webp"
 targetKeyword: "Curso Gratis en Liderazgo para Emprendedoras"
@@ -107,7 +107,7 @@ Billy Batware
 
 Academia Regional de las Naciones Unidas
 
-## Cursos Gratis de Liderazgo para Emprendedoras
+## Cursos de Liderazgo para Emprendedoras
 
 Trusted by
 

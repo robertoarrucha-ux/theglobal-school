@@ -1,13 +1,13 @@
 ---
-title: "Curso Gratis de Liderazgo Compasivo"
-seoTitle: "Curso Gratis de Liderazgo Compasivo"
+title: "Curso de Liderazgo Compasivo"
+seoTitle: "Curso de Liderazgo Compasivo, Módulo 1 gratis"
 description: "Curso Liderazgo Compasivo. Por Angela Kohler"
 slug: "curso-gratis-de-liderazgo-compasivo"
 lang: "es"
 type: "page"
 date: "2023-04-13 11:14:50"
 canonical: "https://es.theglobal.school/curso-gratis-de-liderazgo-compasivo/"
-ogTitle: "Curso Gratis de Liderazgo Compasivo"
+ogTitle: "Curso de Liderazgo Compasivo"
 ogImage: "/media/2024/02/The-New-Global-School.webp"
 hero: "/media/2022/07/Angela-Kohler-Happynar-Latin-American-Leaders-Awards-Nominados-2022.webp"
 targetKeyword: "Curso Gratis de Liderazgo Compasivo"
@@ -17,7 +17,7 @@ videos: [{"driveId": "1k2E1SBTqZMJi9nTIbfA2ILCvXU97lJqe", "label": "Módulo 1"},
 ---
 # Liderazgo Compasivo
 
-Cursos Gratis de Liderazgo y Estrategia
+Cursos de Liderazgo y Estrategia
 
 ![Angela-Kohler-Happynar-Latin-American-Leaders-Awards-Nominados-2022.webp](/media/2022/07/Angela-Kohler-Happynar-Latin-American-Leaders-Awards-Nominados-2022.webp "Angela Kohler Happynar-Latin-American-Leaders-Awards-Nominados-2022")
 
@@ -121,7 +121,7 @@ Billy Batware
 
 Academia Regional de las Naciones Unidas
 
-## Cursos Gratis de Liderazgo en Acción Climática
+## Cursos de Liderazgo en Acción Climática
 
 ![](/media/2022/12/Vienna-Business-Agency-LOGO-2.webp "Vienna-Business-Agency-LOGO")
 

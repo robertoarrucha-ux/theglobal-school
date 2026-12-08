@@ -1,7 +1,7 @@
 ---
 title: "Cursos en Linea de Liderazgo y Estrategia"
-seoTitle: "Cursos en Linea de Liderazgo y Estrategia  -"
-description: "Cursos en Linea de Liderazgo y Estrategia. Curss Gratis en Liderazgo y Estrategia para profesionales jóvenes y experimentados."
+seoTitle: "Cursos en Línea de Liderazgo y Estrategia"
+description: "Cursos en línea de Liderazgo y Estrategia para profesionales jóvenes y experimentados. El Módulo 1 es gratis."
 slug: "cursos-en-linea-de-liderazgo-organizacional"
 lang: "es"
 type: "page"

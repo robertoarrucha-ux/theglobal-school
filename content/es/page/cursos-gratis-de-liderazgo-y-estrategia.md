@@ -1,20 +1,20 @@
 ---
-title: "Cursos Gratis de Liderazgo y Estrategia"
-seoTitle: "Cursos Gratis de Liderazgo y Estrategia"
-description: "Cursos Gratis de Liderazgo y Estrategia. The Global School for Social Leaders es una multi-premiada organización con sede en Viena, Austria."
+title: "Masterclasses de Liderazgo y Estrategia"
+seoTitle: "Masterclasses de Liderazgo y Estrategia, Módulo 1 gratis"
+description: "Aprende liderazgo y estrategia de reconocidos líderes de gobierno y empresa, en línea y a tu ritmo. El Módulo 1 de cada masterclass es gratis."
 slug: "cursos-gratis-de-liderazgo-y-estrategia"
 lang: "es"
 type: "page"
 date: "2023-03-31 12:43:53"
 canonical: "https://es.theglobal.school/cursos-gratis-de-liderazgo-y-estrategia/"
-ogTitle: "Cursos Gratis de Liderazgo y Estrategia"
+ogTitle: "Masterclasses de Liderazgo y Estrategia"
 ogImage: "/media/2024/02/The-New-Global-School.webp"
 hero: "/media/2023/03/Cursos-Gratis-de-Liderazgo-Alejandro-Rodriguez-OPEP.webp"
 targetKeyword: "Cursos Gratis de Liderazgo y Estrategia"
 sourceUrl: "https://es.theglobal.school/cursos-gratis-de-liderazgo-y-estrategia/"
 images: ["/media/2023/03/Cursos-Gratis-de-Liderazgo-Alejandro-Rodriguez-OPEP.webp", "/media/2023/03/Cursos-Gratis-de-Liderazgo-OBED-TECNOLOGIAS-AGRIBEST.webp", "/media/2023/03/Cursos-Gratis-de-Liderazgo-Juliana-Uribe-Movilizatorio.webp", "/media/2023/03/Cursos-Gratis-de-Liderazgo-Goonzalo-Munoz-Abogabir.webp", "/media/2022/07/Angela-Kohler-Happynar-Latin-American-Leaders-Awards-Nominados-2022.webp", "/media/2023/04/Gabriela-Rocha-Transparent-PNG.webp", "/media/2022/10/Mauricio-Vila-Latin-American-Leaders-Awards.webp", "/media/2023/05/Curso-Gratis-en-Liderazgo-para-Emprendedoras-Jennifer-Schell.webp", "/media/2023/05/Liderazgo-y-Accion-Climatica-Ligia-Castro-de-Doens-.webp", "/media/2023/09/BIANCA-DAGER-El-liderazgo-de-reconocer-el-liderazgo.webp", "/media/2023/09/Jose-Javier-Sambito-TRA.webp", "/media/2023/10/Ana-Baiadi-CAF-TRAN.webp", "/media/2023/10/Sandra-Avellaneda-tran.webp", "/media/2023/10/Liderazgo-Inteligente-Jessica-Jacbs-Sureco-Partners.webp", "/media/2023/10/Eloy-Rodriguez-Liderazgo-y-Accion-Social-Empresarial.webp", "/media/2023/10/Dario-Ibarguengoitia-Latin-American-Leaders-Awards.webp", "/media/2023/10/Carlos-Limpias-ATRANS.webp", "/media/2023/10/Tequila-Inteligente-Federico.webp", "/media/2023/11/Camila-Cooper-transp.webp", "/media/2023/11/BRAM-GOVAERTS-trans.webp", "/media/2023/11/Laura-Vidales-trans.webp", "/media/2023/11/JUAN-CLAUDIO-DE-OLIVA.webp", "/media/2023/11/Carlos-Jara-TRAN.webp", "/media/2024/04/Instagram-Post-Cuadrado-presentacion-profesional-foto-rosa.webp", "/media/2024/05/Instagram-Post-Cuadrado-presentacion-profesional-foto-rosa.webp", "/media/2024/05/Instagram-Post-Cuadrado-presentacion-profesional-foto-rosa-1.webp", "/media/2024/07/Instagram-Post-Cuadrado-presentacion-profesional-foto-rosa.webp", "/media/2025/01/logo-the-new-global-school-Vienna.webp"]
 ---
-# Cursos Gratis de Liderazgo y Estrategia
+# Masterclasses de Liderazgo y Estrategia
 
 ### Impartido por Reconocidos
 

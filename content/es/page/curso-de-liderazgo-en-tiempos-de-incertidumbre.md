@@ -1,7 +1,7 @@
 ---
 title: "Curso de Liderazgo en tiempos de incertidumbre"
 seoTitle: "Curso de Liderazgo en tiempos de incertidumbre"
-description: "Impartido por Gabriela Rocha, Co-fundadora de Laboratoria. Curso de Liderazgo en tiempos de incertidumbre. Cursos gratis."
+description: "Impartido por Gabriela Rocha, Co-fundadora de Laboratoria. Curso de Liderazgo en tiempos de incertidumbre. El Módulo 1 es gratis."
 slug: "curso-de-liderazgo-en-tiempos-de-incertidumbre"
 lang: "es"
 type: "page"
@@ -17,7 +17,7 @@ videos: [{"driveId": "1rrmGAWb-FO55hcqAYcs7ba5SwNqje30b", "label": "Módulo 1"},
 ---
 # Liderazgo en Tiempos de Incertidumbre
 
-Cursos Gratis de Liderazgo y Estrategia
+Cursos de Liderazgo y Estrategia
 
 ![Gabriela Rocha Laboratoria Latin American Leaders Awards](/media/2022/10/Gabriela-Rocha-Laboratoria-Latin-American-Leaders-Awards.webp "Gabriela Rocha Laboratoria Latin American Leaders Awards")
 

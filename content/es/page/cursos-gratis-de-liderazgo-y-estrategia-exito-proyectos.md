@@ -1,13 +1,13 @@
 ---
-title: "Cursos Gratis de Liderazgo y Estrategia"
-seoTitle: "Cursos Gratis de Liderazgo y Estrategia"
-description: "Cursos Gratis para el Éxito de Proyectos. Cursos Gratis de Liderazgo y Estrategia para profesionales jóvenes y experimentados."
+title: "Cursos de Liderazgo y Estrategia"
+seoTitle: "Cursos de Liderazgo y Estrategia, Módulo 1 gratis"
+description: "Cursos para el Éxito de Proyectos: liderazgo y estrategia para profesionales jóvenes y experimentados. El Módulo 1 es gratis."
 slug: "cursos-gratis-de-liderazgo-y-estrategia-exito-proyectos"
 lang: "es"
 type: "page"
 date: "2023-03-31 11:05:31"
 canonical: "https://es.theglobal.school/cursos-gratis-de-liderazgo-y-estrategia-exito-proyectos/"
-ogTitle: "Cursos Gratis para el Éxito de Proyectos"
+ogTitle: "Cursos para el Éxito de Proyectos"
 ogImage: "/media/2023/03/Obed-Mayoral-Curso-Gratis-1024x576.webp"
 hero: "/media/2022/10/Obed-Mayoral-Fernandez-Agribest-Latin-American-Leaders-Awards.webp"
 targetKeyword: "Cursos Gratis de Liderazgo y Estrategia"
@@ -17,7 +17,7 @@ videos: [{"driveId": "1TF8uH_CODmxHp1k5zaQqMIG15bBOtP6J", "label": "Módulo 1"},
 ---
 # Estrategia VIDA para el éxito de los proyectos
 
-Cursos Gratis de Liderazgo y Estrategia
+Cursos de Liderazgo y Estrategia
 
 ![Obed Mayoral-Fernandez Agribest Latin American Leaders Awards](/media/2022/10/Obed-Mayoral-Fernandez-Agribest-Latin-American-Leaders-Awards.webp "Obed Mayoral-Fernandez Agribest Latin American Leaders Awards")
 
@@ -141,7 +141,7 @@ Billy Batware
 
 Academia Regional de las Naciones Unidas
 
-## Cursos Gratis de Liderazgo y Estrategia
+## Cursos de Liderazgo y Estrategia
 
 ![](/media/2022/12/Vienna-Business-Agency-LOGO-2.webp "Vienna-Business-Agency-LOGO")
 

@@ -1,7 +1,7 @@
 ---
 title: "Cursos en linea de Liderazgo y Estrategia"
 seoTitle: "Cursos en linea de Liderazgo y Estrategia"
-description: "Cursos en linea de Liderazgo y Estrategia. Para líderes de gobierno y empresa, experimentados y jóvenes. GRATIS."
+description: "Cursos en línea de Liderazgo y Estrategia para líderes de gobierno y empresa, experimentados y jóvenes. El Módulo 1 es gratis."
 slug: "cursos-en-linea-de-liderazgo-proyectos-exitosos"
 lang: "es"
 type: "page"

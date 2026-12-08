@@ -1,5 +1,5 @@
 ---
-title: "Liderazgo Inteligente - Sureco& Partners"
+title: "Liderazgo Inteligente - Sureco & Partners"
 seoTitle: "Liderazgo Inteligente - Sureco &amp; Partners"
 description: "Liderazgo Inteligente Sureco &amp; Partners. Cursos de Liderazgo y Estrategia."
 slug: "liderazgo-inteligente-sureco-partners"
@@ -131,7 +131,7 @@ Billy Batware
 
 Academia Regional de las Naciones Unidas
 
-## Cursos Gratis de Liderazgo para Emprendedoras
+## Cursos de Liderazgo para Emprendedoras
 
 Trusted by
 

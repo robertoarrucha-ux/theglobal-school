@@ -1,13 +1,13 @@
 ---
-title: "Cursos Gratis de Liderazgo en Acción Climática"
-seoTitle: "Cursos Gratis de Liderazgo en Acción Climática"
-description: "Cursos Gratis de Liderazgo en Acción Climática. Impartido por Gonzalo Muñoz Abogabir, Climate Champion de la ONU."
+title: "Cursos de Liderazgo en Acción Climática"
+seoTitle: "Cursos de Liderazgo en Acción Climática, Módulo 1 gratis"
+description: "Cursos de Liderazgo en Acción Climática, impartido por Gonzalo Muñoz Abogabir, Climate Champion de la ONU. El Módulo 1 es gratis."
 slug: "cursos-gratis-de-liderazgo-en-accion-climatica"
 lang: "es"
 type: "page"
 date: "2023-04-11 11:49:30"
 canonical: "https://es.theglobal.school/cursos-gratis-de-liderazgo-en-accion-climatica/"
-ogTitle: "Cursos Gratis de Liderazgo y Estrategia"
+ogTitle: "Cursos de Liderazgo en Acción Climática"
 ogImage: "/media/2024/02/The-New-Global-School.webp"
 hero: "/media/2022/10/Gonzalo-Muñoz-Abogabir-Climate-Champion-Triciclos-Manuia-Latin-American-Leaders-Awards.webp"
 targetKeyword: "Cursos Gratis de Liderazgo en Acción Climática"
@@ -17,7 +17,7 @@ videos: [{"driveId": "1efN1Vbosz__luTLyMrwti9iLMiZgv6e3", "label": "Módulo 1"},
 ---
 # Curso de Liderazgo en Acción Climática
 
-Cursos Gratis de Liderazgo y Estrategia
+Cursos de Liderazgo y Estrategia
 
 ![Juliana Uribe Movilizatorio](/media/2022/10/Gonzalo-Muñoz-Abogabir-Climate-Champion-Triciclos-Manuia-Latin-American-Leaders-Awards.webp "Gonzalo Muñoz Abogabir Climate Champion Triciclos Manuia Latin American Leaders Awards")
 
@@ -147,7 +147,7 @@ Billy Batware
 
 Academia Regional de las Naciones Unidas
 
-## Cursos Gratis de Liderazgo en Acción Climática
+## Cursos de Liderazgo en Acción Climática
 
 ![](/media/2022/12/Vienna-Business-Agency-LOGO-2.webp "Vienna-Business-Agency-LOGO")
 

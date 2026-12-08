@@ -118,7 +118,7 @@ Billy Batware
 
 Academia Regional de las Naciones Unidas
 
-## Cursos Gratis de Liderazgo para Emprendedoras
+## Cursos de Liderazgo para Emprendedoras
 
 Trusted by
 

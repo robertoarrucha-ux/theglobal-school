@@ -1,6 +1,6 @@
 ---
 title: "Masterclass Liderazgo Organizacional"
-seoTitle: "Masterclass Liderazgo Organizacional  -"
+seoTitle: "Masterclass Liderazgo Organizacional"
 description: "Masterclass Liderazgo Organizacional. Dictada por Alejandro Rodríguez, Gerente de Recursos Humanos de la OPEP."
 slug: "masterclass-liderazgo-organizacional"
 lang: "es"
@@ -17,7 +17,7 @@ videos: [{"driveId": "1COnxo2Wa2_aHQ3BL-NGMZeTgbW3NdM1P", "label": "Módulo 1"},
 ---
 # Liderazgo Organizacional en tiempos de cambio
 
-Cursos Gratis de Liderazgo y Estrategia
+Cursos de Liderazgo y Estrategia
 
 ![Alejandro Rodriguez - The Global School for Social Leaders](/media/2021/12/Alejandro-Profile-PIC-CROP-350.webp "Alejandro Rodriguez - The Global School for Social Leaders")
 
@@ -147,7 +147,7 @@ Billy Batware
 
 Academia Regional de las Naciones Unidas
 
-## Cursos Gratis de Liderazgo y Estrategia Recomendado por
+## Cursos de Liderazgo y Estrategia Recomendado por
 
 ![](/media/2022/12/Vienna-Business-Agency-LOGO-2.webp "Vienna-Business-Agency-LOGO")
 

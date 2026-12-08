@@ -1,13 +1,13 @@
 ---
-title: "Cursos Gratis de Liderazo y Estrategia para Emprendedores Sociales"
-seoTitle: "Cursos Gratis de Liderazo y Estrategia para Emprendedores Sociales"
-description: "Cursos Gratis de Liderazo y Estrategia para Emprendedores Sociales. Impartido por Juliana Uribe, Directora de Movilizatorio."
+title: "Cursos de Liderazgo y Estrategia para Emprendedores Sociales"
+seoTitle: "Cursos de Liderazgo y Estrategia para Emprendedores Sociales, Módulo 1 gratis"
+description: "Cursos de Liderazgo y Estrategia para Emprendedores Sociales, impartido por Juliana Uribe, Directora de Movilizatorio. El Módulo 1 es gratis."
 slug: "cursos-gratis-liderazgo-y-estrategia-emprendedores-sociales"
 lang: "es"
 type: "page"
 date: "2023-04-11 07:50:23"
 canonical: "https://es.theglobal.school/cursos-gratis-liderazgo-y-estrategia-emprendedores-sociales/"
-ogTitle: "Curso Gratis Liderazo y Estrategia para Emprendedores Sociales."
+ogTitle: "Curso de Liderazgo y Estrategia para Emprendedores Sociales"
 ogImage: "/media/2023/04/Curso-gratis-liderazgo-y-estrategia-para-emprendedores-sociales-1024x576.webp"
 hero: "/media/2022/10/Juliana-Movilizatorio.webp"
 targetKeyword: "Cursos Gratis de Liderazo y Estrategia para Emprendedores Sociales"
@@ -17,7 +17,7 @@ videos: [{"driveId": "1PcXs-T9FgJuD9W7yc3JFxf1tntb21WY5", "label": "Módulo 1"},
 ---
 # Liderazgo y Estrategia para Emprendedores Sociales
 
-Cursos Gratis de Liderazgo y Estrategia
+Cursos de Liderazgo y Estrategia
 
 ![Juliana Uribe Movilizatorio](/media/2022/10/Juliana-Movilizatorio.webp "Juliana Uribe Movilizatorio")
 
@@ -154,7 +154,7 @@ Billy Batware
 
 Academia Regional de las Naciones Unidas
 
-## Cursos Gratis de Liderazgo y Estrategia Recomendado por
+## Cursos de Liderazgo y Estrategia Recomendado por
 
 ![](/media/2022/12/Vienna-Business-Agency-LOGO-2.webp "Vienna-Business-Agency-LOGO")
 
