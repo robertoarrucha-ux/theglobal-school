@@ -24,8 +24,11 @@ Two visual themes, same brand (purple palette; Poppins/Martel light, Inter/Cormo
 npm run dev              # EN dev server (SITE_LANG=en), port 4321
 npm run dev:es           # ES dev server
 npm run build            # builds BOTH languages → dist-en/ + dist-es/
-npm run deploy:marketplace   # build + firebase deploy --only hosting
+npm run build:es         # one language only (~80 s): the fast check after editing ES content
+npm run deploy:marketplace   # build + firebase deploy --only hosting (normally CI does this on push)
 ```
+
+Verify a change by grepping the built HTML in `dist-es/<slug>/index.html` (or `dist-en/`), then after pushing wait for the GitHub Actions run of that commit (`gh run list` filtered by `headSha`, `gh run watch`) and `curl` the live URL. Don't trigger manual dispatches.
 
 There is no test suite. Type-checking happens implicitly during `astro build` (and `npm run lint` in Aliados).
 
@@ -48,6 +51,25 @@ The live WordPress site was **crawled** (rendered HTML → clean Markdown), not 
 - `inventory.csv` — the URL/SEO source of truth (from the live sitemaps, **not** the WXR, which was incomplete for ES).
 - `pages_classified.json` — every page tagged with an **archetype** (Institucional, Programa/Curso, Certificación, Herramienta, Historia, Evento/Campaña, Donación, Aplicación, Perfil, Legal, Sistema). `src/pages/[slug].astro` routes by archetype: **landing archetypes render in the dark/glass brand** (`PageDarkLayout.astro`, reuses `marketplace.css`); **blog posts, Historia and Legal stay light** (`ArticleLayout.astro` / `PageLayout.astro`, `global.css`). Each layout picks an eyebrow + contact CTA per archetype.
 - `gen_firebase.py` **generates `firebase.json`** (2 hosting targets + ~90 EN/94 ES 301 redirects, split by domain, cross-language destinations made absolute). Never hand-edit `firebase.json` redirects — edit the generator and re-run.
+- **Redirecting a page to another domain takes two edits:** add the paths (with and without trailing slash) to `GAP_REDIRECTS` in `gen_firebase.py` and re-run it, **and** add the slug to `REDIRECTED_SLUGS` in `src/pages/[slug].astro` so the page is not built nor listed in the sitemap. Examples: the LALA pages and `votaciones-latin-american-leaders-awards` → `awards.pro-latam.org/vota`.
+- The footer menu (`src/lib/nav.ts`) takes its labels from the `title` fields of `pages_classified.json`, so renaming a page also means editing its entry there (file uses 1-space indent, no trailing newline).
+
+### Routing in `src/pages/[slug].astro` (beyond archetypes)
+Checked in this order:
+1. **Posts with `layout: "perfiles"`** → `ProfilesLayout.astro`: index of faces, one card per person, CTA box from the frontmatter `cta` object (rendered by `ProfilesCta.astro` after the intro, as a slim bar halfway, and at the end). The body uses a parseable format documented in `src/lib/profiles.ts` (`## Name (Short)`, image, `> quote`, `- Cargo:` / `- País:` / any `- Label:`, numbered tips, `Conecta: [Label](url)…`). Used by `que-es-ser-una-mujer-autentica` (CTA → `awards.pro-latam.org/nominate`).
+2. **Other posts** → `ArticleLayout.astro` (light).
+3. **Courses** (archetype Programa/Curso, or a course-like title / module list in the body; many were misclassified) → `CourseLayout.astro` with `parseCourse` (`src/lib/courses.ts`): catalog or single-course landing.
+4. **Institucional pages with structured team/topics** → `InstitutionalLayout.astro`; then `PageDarkLayout` / `PageLayout` by archetype.
+
+Schema for all three collections is `src/content.config.ts` (tolerant, almost everything optional); new per-page fields go there (`ctaHref`/`ctaLabel`, `videos`, `layout`, `cta`).
+
+### Masterclasses: Premium showroom
+The 27 course pages (catalog `cursos-gratis-de-liderazgo-y-estrategia`) carry their Google Drive videos in the frontmatter `videos:` array. `CourseVideos.astro` embeds **only Module 1** (free); the rest render as locked rows and an unlock box. All "full access" CTAs come from `src/lib/academy.ts` (count of masterclasses, label, WhatsApp link to Pro-Latam Premium). Locked Drive IDs must never appear in the HTML. When the Stripe payment link for Premium exists, swap it in `academy.ts`. `exports/` (git-excluded via `.git/info/exclude`) holds the export for the Pro-Latam Network academy and `drive_copias.mjs` for the real Drive lock; its status and order of steps are in the memory note on paid masterclasses.
+
+### Styling gotchas
+- Dark pages: `marketplace.css` has `.mkt a { color: inherit; text-decoration: none; }`, which beats a single-class color rule on links. Style links as `.mkt a.my-class`.
+- Light pages: `global.css` styles bare `a` (brand color, underline on hover) and `h1–h4` margins; component classes must set their own margins/hover. New light components go in `global.css` with a prefix (`.pf-*`, `.cv-*`).
+- In `.astro` templates, a space between `{expression}` and a following `<a>` can be dropped in the output: put the space inside the string.
 
 ### Marketplace: single Firestore source, read at build
 The marketplace catalog is the **`experiences` collection** in the Aliados Firestore (non-default DB `ai-studio-6aba9233-6f6c-455d-be53-29923fe66f0f`). Data flow:
