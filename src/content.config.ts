@@ -21,6 +21,22 @@ const seo = z.object({
   // CTA personalizado por página (override del CTA por arquetipo)
   ctaHref: z.string().optional(),
   ctaLabel: z.string().optional(),
+  // Diseno especial de un post. "perfiles": galeria de perfiles, una seccion
+  // "## Nombre" por persona (formato en src/lib/profiles.ts), con la llamada a
+  // la accion de `cta` arriba, a la mitad y al final (ProfilesLayout).
+  layout: z.string().optional(),
+  cta: z
+    .object({
+      eyebrow: z.string().optional(),
+      title: z.string(),
+      short: z.string().optional(), // titulo de la version corta, a la mitad de la pagina
+      text: z.string().optional(),
+      href: z.string(),
+      label: z.string(),
+      note: z.string().optional(),
+      whatsapp: z.string().optional(), // mensaje ya escrito para el WhatsApp de la web
+    })
+    .optional(),
   // Videos de Google Drive de un curso, en orden de modulo. La migracion los
   // perdio (quito todos los iframes); se recuperaron del export de WordPress con
   // migration/extract_drive_videos.py. label es la pestana Divi original.

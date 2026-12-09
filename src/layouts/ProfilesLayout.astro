@@ -1,0 +1,132 @@
+---
+// Post con diseno "perfiles" (frontmatter `layout: "perfiles"`, formato del
+// cuerpo en lib/profiles.ts): encabezado, indice de caras, introduccion, una
+// tarjeta por persona y la llamada a la accion de `cta` tres veces (despues de
+// la introduccion, a la mitad y al final). Tema claro editorial, como el resto
+// del blog; estilos .pf-* en global.css. Lo usa "¿Qué es ser una mujer auténtica?".
+import BaseLayout from './BaseLayout.astro';
+import ProfilesCta from '../components/ProfilesCta.astro';
+import { LANG } from '../lib/site';
+import { socialImage } from '../lib/og';
+import { parseProfiles } from '../lib/profiles';
+import { marked } from 'marked';
+
+const { data: d, body, readingTime, related = [] } = Astro.props;
+const L = LANG === 'es';
+const locale = L ? 'es-ES' : 'en-US';
+const prettyDate = d.date
+  ? new Date(d.date.replace(' ', 'T')).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })
+  : '';
+const readLabel = readingTime ? (L ? `${readingTime} min de lectura` : `${readingTime} min read`) : '';
+
+const { intro, profiles } = parseProfiles(body);
+const introHtml = intro ? await marked.parse(intro) : '';
+const inline = (s: string) => marked.parseInline(s) as string;
+const half = Math.ceil(profiles.length / 2);
+const ext = (h: string) => (/^https?:\/\//.test(h) ? { rel: 'noopener', target: '_blank' } : {});
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.description,
+  image: d.hero ? new URL(d.hero, Astro.site).href : undefined,
+  datePublished: d.date ? d.date.replace(' ', 'T') : undefined,
+  inLanguage: d.lang,
+  author: { '@type': 'Organization', name: 'The New Global School' },
+  publisher: { '@type': 'Organization', name: 'The New Global School' },
+  mainEntityOfPage: d.canonical || Astro.url.href,
+  about: profiles.map((p) => ({ '@type': 'Person', name: p.name })),
+};
+---
+<BaseLayout title={d.seoTitle || d.title} description={d.description} canonical={d.canonical} ogImage={socialImage(d)}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <article class="pf-page">
+    <header class="article-head pf-head">
+      {d.targetKeyword && <p class="eyebrow">{d.targetKeyword}</p>}
+      <h1>{d.title}</h1>
+      {d.description && <p class="pf-dek">{d.description}</p>}
+      <p class="pf-byline">{['The New Global School', prettyDate, readLabel].filter(Boolean).join(' · ')}</p>
+    </header>
+
+    {profiles.length > 0 && (
+      <nav class="pf-index-wrap" aria-label={L ? 'Las protagonistas' : 'The people'}>
+        <ul class="pf-index">
+          {profiles.map((p) => (
+            <li>
+              <a href={`#${p.id}`}>
+                <span class="pf-face">{p.img && <img src={p.img} alt="" width="96" height="96" />}</span>
+                <span class="pf-face-name">{p.short}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
+    {introHtml && <div class="pf-intro" set:html={introHtml} />}
+
+    <div class="pf-wrap">
+      {d.cta && <ProfilesCta cta={d.cta} />}
+
+      <div class="pf-list">
+        {profiles.map((p, i) => (
+          <>
+            <section class={`pf-card${i % 2 ? ' alt' : ''}`} id={p.id}>
+              {p.img && (
+                <figure class="pf-photo">
+                  <img src={p.img} alt={p.alt || p.name} loading="lazy" width="800" height="800" />
+                </figure>
+              )}
+              <div class="pf-info">
+                <p class="pf-num">{String(i + 1).padStart(2, '0')}</p>
+                <h2 class="pf-name">{p.name}</h2>
+                {p.role && <p class="pf-role" set:html={inline(p.role)} />}
+                {p.meta.length > 0 && (
+                  <dl class="pf-meta">
+                    {p.meta.map((m) => (
+                      <div><dt>{m.label}</dt><dd set:html={inline(m.value)} /></div>
+                    ))}
+                  </dl>
+                )}
+                {p.quote && <blockquote class="pf-quote" set:html={inline(p.quote)} />}
+                {p.tips.length > 0 && (
+                  <>
+                    <p class="pf-sub">{L ? 'Sus consejos' : 'Her advice'}</p>
+                    <ol class="pf-tips">{p.tips.map((t) => <li set:html={inline(t)} />)}</ol>
+                  </>
+                )}
+                {p.story.length > 0 && !p.tips.length && <p class="pf-sub">{L ? 'Su respuesta' : 'Her answer'}</p>}
+                {p.story.map((s) => <p class="pf-story" set:html={inline(s)} />)}
+                {p.links.length > 0 && (
+                  <p class="pf-links">
+                    <span class="pf-links-label">{L ? 'Conecta' : 'Connect'}</span>
+                    {p.links.map((l) => <a href={l.href} {...ext(l.href)}>{l.label}</a>)}
+                  </p>
+                )}
+              </div>
+            </section>
+            {d.cta && i === half - 1 && profiles.length > 3 && <ProfilesCta cta={d.cta} variant="slim" />}
+          </>
+        ))}
+      </div>
+
+      {d.cta && <ProfilesCta cta={d.cta} />}
+    </div>
+  </article>
+
+  {related && related.length > 0 && (
+    <aside class="article-related">
+      <h2>{L ? 'Sigue leyendo' : 'Keep reading'}</h2>
+      <div class="related-grid">
+        {related.map((r: any) => (
+          <a class="related-card" href={`/${r.slug}/`}>
+            <div class="rc-media">{r.hero && <img src={r.hero} alt={r.title} loading="lazy" width="400" height="250" />}</div>
+            <h3>{r.title}</h3>
+          </a>
+        ))}
+      </div>
+    </aside>
+  )}
+</BaseLayout>

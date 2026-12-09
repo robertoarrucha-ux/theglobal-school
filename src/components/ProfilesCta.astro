@@ -1,0 +1,43 @@
+---
+// Llamada a la accion de un post con diseno "perfiles" (ProfilesLayout), desde
+// el campo `cta` del frontmatter. Un solo boton y, debajo, el WhatsApp de la
+// web para dudas. "slim" es la version corta que va a la mitad de la pagina.
+import { LANG } from '../lib/site';
+
+interface Props {
+  cta: {
+    eyebrow?: string;
+    title: string;
+    short?: string;
+    text?: string;
+    href: string;
+    label: string;
+    note?: string;
+    whatsapp?: string;
+  };
+  variant?: 'box' | 'slim';
+}
+const { cta, variant = 'box' } = Astro.props;
+const L = LANG === 'es';
+const slim = variant === 'slim';
+const ext = /^https?:\/\//.test(cta.href) ? { rel: 'noopener', target: '_blank' } : {};
+const wa = cta.whatsapp
+  ? `https://api.whatsapp.com/send/?phone=4367761735010&text=${encodeURIComponent(cta.whatsapp)}`
+  : '';
+---
+<aside class={`pf-cta${slim ? ' pf-cta-slim' : ''}`}>
+  {!slim && cta.eyebrow && <p class="pf-cta-eyebrow">{cta.eyebrow}</p>}
+  <p class="pf-cta-title">{slim ? cta.short || cta.title : cta.title}</p>
+  {!slim && cta.text && <p class="pf-cta-text">{cta.text}</p>}
+  <a class="pf-cta-btn" href={cta.href} {...ext}>{cta.label}</a>
+  {!slim && (cta.note || wa) && (
+    <p class="pf-cta-note">
+      {cta.note}
+      {wa && (
+        <>
+          {L ? ' ¿Dudas? ' : ' Questions? '}<a href={wa} rel="noopener" target="_blank">{L ? 'Escríbenos por WhatsApp' : 'Message us on WhatsApp'}</a>{L ? ' al ' : ' at '}+43 677 61735010.
+        </>
+      )}
+    </p>
+  )}
+</aside>

@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProfilesLayout from '../layouts/ProfilesLayout.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import PageDarkLayout from '../layouts/PageDarkLayout.astro';
 import CourseLayout from '../layouts/CourseLayout.astro';
@@ -119,6 +120,8 @@ const useInst = inst?.hasStructured;
 ---
 {kind === 'category' ? (
   <CategoryLayout category={category} />
+) : kind === 'posts' && entry.data.layout === 'perfiles' ? (
+  <ProfilesLayout data={entry.data} body={entry.body} readingTime={readingTime} related={related} />
 ) : kind === 'posts' ? (
   <ArticleLayout data={entry.data} readingTime={readingTime} related={related} isAward={isAward}><Content /></ArticleLayout>
 ) : isCourse ? (
