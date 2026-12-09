@@ -146,6 +146,10 @@ GAP_REDIRECTS = {
         ("/equipo-latam-awards", "https://awards.pro-latam.org/"),
         ("/confirmacion-de-postulacion-latam-awards/", "https://awards.pro-latam.org/"),
         ("/confirmacion-de-postulacion-latam-awards", "https://awards.pro-latam.org/"),
+        # Votaciones: a la pagina de votar de awards, sin barra final (con barra
+        # awards responde 308 y seria un salto mas). Roberto, 8-dic-2026.
+        ("/votaciones-latin-american-leaders-awards/", "https://awards.pro-latam.org/vota"),
+        ("/votaciones-latin-american-leaders-awards", "https://awards.pro-latam.org/vota"),
         # URLs 404 de Search Console -> a home (o mejor destino).
         ("/expeditions/great-war-trenches", "/experiencias/great-war-trenches/"),
         ("/votos-latin-american-leaders-awards", "https://awards.pro-latam.org/"),

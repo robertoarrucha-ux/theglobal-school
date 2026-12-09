@@ -1334,6 +1334,16 @@
           "type": 301
         },
         {
+          "source": "/votaciones-latin-american-leaders-awards",
+          "destination": "https://awards.pro-latam.org/vota",
+          "type": 301
+        },
+        {
+          "source": "/votaciones-latin-american-leaders-awards/",
+          "destination": "https://awards.pro-latam.org/vota",
+          "type": 301
+        },
+        {
           "source": "/votos-latin-american-leaders-awards",
           "destination": "https://awards.pro-latam.org/",
           "type": 301
