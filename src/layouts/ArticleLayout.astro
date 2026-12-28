@@ -11,6 +11,21 @@ const locale = L ? 'es-ES' : 'en-US';
 const prettyDate = d.date
   ? new Date(d.date.replace(' ', 'T')).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })
   : '';
+// Cierre de cada artículo: un paso claro (ver los viajes) y WhatsApp para escribir.
+// Los artículos de los Awards ya traen su propio aviso (AwardsNote).
+const waText = L
+  ? `Hola, leí "${d.title}" en The New Global School y me interesa un viaje educativo para mi grupo.`
+  : `Hi, I read "${d.title}" on The New Global School and I'm interested in an educational trip for my group.`;
+const cta = {
+  title: L ? '¿Quieres vivirlo en persona con tu grupo?' : 'Want to experience it in person with your group?',
+  text: L
+    ? 'Organizamos viajes educativos a Europa para escuelas, universidades y empresas: tu grupo aprende en los lugares donde pasó la historia, y nosotros nos encargamos de todo lo demás.'
+    : 'We organize educational trips to Europe for schools, universities and companies: your group learns where history happened, and we take care of everything else.',
+  label: L ? 'Ver los viajes' : 'See the trips',
+  href: L ? '/experiencias/' : '/experiences/',
+  wa: L ? '¿Dudas? Escríbenos por WhatsApp' : 'Questions? Message us on WhatsApp',
+  waHref: `https://api.whatsapp.com/send/?phone=4367761735010&text=${encodeURIComponent(waText)}`,
+};
 const readLabel = readingTime ? (L ? `${readingTime} min de lectura` : `${readingTime} min read`) : '';
 
 const jsonLd = {
@@ -52,6 +67,16 @@ const jsonLd = {
       {isAward && <AwardsNote />}
       <slot />
       <CourseVideos videos={d.videos} title={d.title} />
+      {!isAward && !(d.videos && d.videos.length) && (
+        <aside class="art-cta">
+          <h2>{cta.title}</h2>
+          <p>{cta.text}</p>
+          <div class="art-cta-actions">
+            <a class="art-cta-btn" href={cta.href}>{cta.label}</a>
+            <a class="art-cta-wa" href={cta.waHref} target="_blank" rel="noopener">{cta.wa}</a>
+          </div>
+        </aside>
+      )}
     </div>
   </article>
 

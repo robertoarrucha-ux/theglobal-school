@@ -150,6 +150,14 @@ h3 { font-size: 1.35rem; }
 .article-hero.img-broken { display: none; }
 
 /* Sigue leyendo (relacionados) */
+.art-cta { margin: 3.5rem 0 0; padding: 2rem 2rem 1.8rem; border-radius: var(--radius); background: var(--bg-soft); border: 1px solid var(--line); border-left: 4px solid var(--brand); }
+.art-cta h2 { font-size: 1.5rem; margin: 0 0 .6rem; }
+.art-cta p { font-size: 1.05rem; line-height: 1.6; color: var(--ink-soft); margin: 0 0 1.3rem; }
+.art-cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; }
+.article-body a.art-cta-btn { display: inline-block; background: var(--brand); color: #fff; font-family: var(--font-head); font-weight: 600; font-size: 1rem; padding: .75rem 1.5rem; border-radius: 999px; text-decoration: none; }
+.article-body a.art-cta-btn:hover { background: var(--brand-2); color: #fff; text-decoration: none; }
+.article-body a.art-cta-wa { font-size: .98rem; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+.article-body a.art-cta-wa:hover { color: var(--brand); }
 .article-related { max-width: 1000px; margin: 4rem auto 0; padding: 3rem var(--space) 0; border-top: 1px solid var(--line); }
 .article-related > h2 { font-size: 1.6rem; margin: 0 0 1.6rem; }
 .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.6rem; }
