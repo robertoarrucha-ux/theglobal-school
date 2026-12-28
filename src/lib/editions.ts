@@ -9,9 +9,23 @@ const SEASON: Record<string, { es: string; en: string }> = {
 
 const yearOf = (iso: string) => new Date(iso + 'T00:00:00').getFullYear();
 
+// Fecha del build (el sitio es estático y se reconstruye con cada publicación).
+const TODAY = new Date().toISOString().slice(0, 10);
+
+// Ya pasó: sin ediciones futuras y con su fecha (fin, o inicio si no hay fin) antes de hoy.
+export function isPast(x: any): boolean {
+  const eds: Edition[] = Array.isArray(x?.editions) ? x.editions : [];
+  if (eds.length) return eds.every((e) => (e.endDate || e.startDate) < TODAY);
+  const last = x?.endDate || x?.startDate;
+  return !!last && last < TODAY;
+}
+
+export const NEXT_EDITION = { es: 'Próxima edición por anunciar', en: 'Next edition to be announced' };
+
 // Texto compacto para hero/tarjetas: "Verano e Invierno 2027" / "Summer & Winter 2027".
 export function seasonsText(x: any, es: boolean): string {
   const eds: Edition[] = Array.isArray(x?.editions) ? x.editions : [];
+  if (isPast(x)) return NEXT_EDITION[es ? 'es' : 'en'];
   if (!eds.length) {
     return x?.startDate
       ? new Date(x.startDate + 'T00:00:00').toLocaleDateString(es ? 'es-ES' : 'en-US', { month: 'long', year: 'numeric' })

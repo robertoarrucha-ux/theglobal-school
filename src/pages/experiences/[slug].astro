@@ -1,5 +1,6 @@
 ---
 import MarketplaceLayout from '../../layouts/MarketplaceLayout.astro';
+import { isPast } from '../../lib/editions';
 import { loadExperiences } from '../../lib/experiences';
 import { LANG, SELF_ORIGIN } from '../../lib/site';
 import { getEntry, render } from 'astro:content';
@@ -22,7 +23,8 @@ const contentPage = await getEntry('pages', `en/page/${x.slug}`).catch(() => nul
 const rendered = contentPage ? await render(contentPage) : null;
 const FullContent = rendered?.Content;
 const fmt = (iso: string) => new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
-const dateStr = x.endDate ? `${fmt(x.startDate)} – ${fmt(x.endDate)}` : fmt(x.startDate);
+const dateStr = x.endDate ? `${fmt(x.startDate)} – ${fmt(x.endDate)}` : fmt(x.startDate)
+  + (isPast(x) ? ` · next edition to be announced` : '');
 const priceStr = x.publicPrice === 0 ? 'Free' : `${x.currency} ${x.publicPrice.toLocaleString()}`;
 const fmtFormat = (f: string) => (({ presencial: 'In person', online: 'Online', hibrido: 'Hybrid' } as Record<string, string>)[f] || 'In person');
 

@@ -1,5 +1,6 @@
 ---
 import MarketplaceLayout from '../../layouts/MarketplaceLayout.astro';
+import { isPast } from '../../lib/editions';
 import { getEntry, render } from 'astro:content';
 import { marked } from 'marked';
 import { loadExperiences } from '../../lib/experiences';
@@ -19,7 +20,8 @@ export async function getStaticPaths() {
 
 const { x } = Astro.props as any;
 const fmt = (iso: string) => new Date(iso + 'T00:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
-const dateStr = x.endDate ? `${fmt(x.startDate)} – ${fmt(x.endDate)}` : fmt(x.startDate);
+const dateStr = x.endDate ? `${fmt(x.startDate)} – ${fmt(x.endDate)}` : fmt(x.startDate)
+  + (isPast(x) ? ` · próxima edición por anunciar` : '');
 
 // "Tu experiencia completa": viaje usa las listas del programa o el default estándar;
 // evento solo muestra lo que el aliado haya llenado (sin default de viaje).

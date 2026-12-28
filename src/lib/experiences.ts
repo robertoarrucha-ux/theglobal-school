@@ -6,6 +6,7 @@ import { resolve } from 'node:path';
 import type { Experience } from '../data/experiences';
 import { getExperiences as bridge } from '../data/experiences';
 import { LANG } from './site';
+import { isPast } from './editions';
 
 // ¿La experiencia se publica en el idioma de este build? (vacío/ausente = ambos)
 const inLang = (x: Experience) => !x.sites || x.sites.length === 0 || x.sites.includes(LANG as 'en' | 'es');
@@ -67,8 +68,10 @@ async function fetchFromFirestore(): Promise<Experience[]> {
       console.warn(`[experiences] Sin experiencias para "${LANG}" en Firestore.`);
       return [];
     }
-    // eventos primero, luego viajes; dentro, por fecha ascendente
+    // lo vigente primero (lo que ya pasó va al final); eventos antes que viajes; por fecha
     items.sort((a, b) => {
+      const pa = isPast(a), pb = isPast(b);
+      if (pa !== pb) return pa ? 1 : -1;
       if (a.type !== b.type) return a.type === 'evento' ? -1 : 1;
       return (a.startDate || '').localeCompare(b.startDate || '');
     });

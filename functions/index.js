@@ -165,9 +165,18 @@ function fmtDate(iso, locale) {
   try { return new Date(iso + 'T00:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' }); }
   catch { return iso || ''; }
 }
+// Espejo de isPast() en src/lib/editions.ts: sin ediciones futuras y con la fecha vencida.
+function isPast(x) {
+  const today = new Date().toISOString().slice(0, 10);
+  const eds = Array.isArray(x.editions) ? x.editions : [];
+  if (eds.length) return eds.every((e) => (e.endDate || e.startDate) < today);
+  const last = x.endDate || x.startDate;
+  return !!last && last < today;
+}
 // Texto de estaciones para el hero: "Verano e Invierno 2027" / "Summer & Winter 2027".
 function seasonsText(x, L) {
   const eds = Array.isArray(x.editions) ? x.editions : [];
+  if (isPast(x)) return L ? 'Próxima edición por anunciar' : 'Next edition to be announced';
   if (!eds.length) {
     return x.startDate ? new Date(x.startDate + 'T00:00:00').toLocaleDateString(L ? 'es-ES' : 'en-US', { month: 'long', year: 'numeric' }) : '';
   }
@@ -195,7 +204,8 @@ function renderFragments(x, lang) {
   const L = lang === 'es';
   const locale = L ? 'es-ES' : 'en-US';
   const a = (arr) => (Array.isArray(arr) ? arr : []);
-  const dateStr = x.endDate ? `${fmtDate(x.startDate, locale)} – ${fmtDate(x.endDate, locale)}` : fmtDate(x.startDate, locale);
+  const dateStr = x.endDate ? `${fmtDate(x.startDate, locale)} – ${fmtDate(x.endDate, locale)}` : fmtDate(x.startDate, locale)
+    + (isPast(x) ? (L ? ' · próxima edición por anunciar' : ' · next edition to be announced') : '');
 
   const meta = `📍 ${x.venue ? esc(x.venue) + ' · ' : ''}${esc(x.city || '')}, ${esc(x.country || '')} &nbsp;·&nbsp; 🗓 ${esc(seasonsText(x, L))} &nbsp;·&nbsp; 🗣 ${esc(x.language || '')}`;
   const price = Number(x.publicPrice) === 0
