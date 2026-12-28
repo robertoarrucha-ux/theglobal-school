@@ -23,14 +23,16 @@ Two visual themes, same brand (purple palette; Poppins/Martel light, Inter/Cormo
 ```bash
 npm run dev              # EN dev server (SITE_LANG=en), port 4321
 npm run dev:es           # ES dev server
-npm run build            # builds BOTH languages → dist-en/ + dist-es/
-npm run build:es         # one language only (~80 s): the fast check after editing ES content
+npm run build            # builds BOTH languages → dist-en/ + dist-es/ (~25 s total)
+npm run build:es         # one language only: the fast check after editing ES content
 npm run deploy:marketplace   # build + firebase deploy --only hosting (normally CI does this on push)
 ```
 
 Verify a change by grepping the built HTML in `dist-es/<slug>/index.html` (or `dist-en/`), then after pushing wait for the GitHub Actions run of that commit (`gh run list` filtered by `headSha`, `gh run watch`) and `curl` the live URL. Don't trigger manual dispatches.
 
 There is no test suite. Type-checking happens implicitly during `astro build` (and `npm run lint` in Aliados).
+
+For visual checks, `.claude/launch.json` has `astro-dev-es` (port 4322), `astro-dev-en` (4323) and `aliados-dev` (3000). After hours running, the Astro dev server can die with `EMFILE: too many open files`: restart it.
 
 Migration/data scripts (`migration/*.mjs`) run with plain `node` from the repo root (so firebase-admin resolves) and need the service-account key at the root. Firestore-mutating ones are dry-run by default, `--write` to apply: `import_experiences.mjs` / `import_en_expeditions.mjs` (seed/EN trips), `set_experience_sites.mjs` (which language each publishes to), `set_editions.mjs` (2 seasonal dates), `extract_sections.mjs` (accordions from migrated content), `fix_dashes_firestore.mjs` (em-dash cleanup). The old Python `.venv` was archived; run Python scripts with system `python3` (`gen_firebase.py` is stdlib-only).
 
@@ -77,13 +79,20 @@ The 27 course pages (catalog `cursos-gratis-de-liderazgo-y-estrategia`) carry th
 The marketplace catalog is the **`experiences` collection** in the Aliados Firestore (non-default DB `ai-studio-6aba9233-6f6c-455d-be53-29923fe66f0f`). Data flow:
 1. Publish via the Aliados admin panel ("Marketplace" tab) **or** `migration/import_experiences.mjs --write` (seeds 16 expeditions + 3 TNGS events).
 2. `src/lib/experiences.ts` reads that collection at **build time** via firebase-admin (needs the service-account key), mapping docs to the `Experience` type. Falls back to the JSON bridge (`src/data/expeditions.generated.json` + `tngs-events.json`) when no credentials are present, so builds never break.
-3. `experiences/index.astro` + `[slug].astro` (and ES `experiencias/`) render indexable listing/detail pages. The "Reserve" CTA points to `aliados.theglobal.school/reservar/:slug` (the Aliados SPA registration flow); `registerUrl` overrides it (LALA / Mujeres Auténticas → `awards.pro-latam.org`).
+3. `experiences/index.astro` + `[slug].astro` (and ES `experiencias/`) render indexable listing/detail pages; the catalog uses `ExperienceCard.astro` + `ExperienceFilters.astro` (filters by real country; a filter with a single option is hidden). The CTA is WhatsApp (see B2B model); `registerUrl` overrides it (LALA / Mujeres Auténticas → `awards.pro-latam.org`). The old `aliados.theglobal.school/reservar/:slug` flow still exists in Aliados but nothing links to it.
 
 `src/lib/experiences.ts` also **normalizes** each doc (derives the `publisher` object from `publisherType`, defaults `highlights`/`publicPrice`/`type`/`currency`) so panel-created docs with missing fields never crash the build.
 
 Because the site is static, marketplace changes need a rebuild. Two mechanisms cover it:
 - **Auto-rebuild (static/SEO):** `onExperienceChange` (codebase `theglobal`) fires on any write to a `publicListed` experience and triggers a GitHub Actions build+deploy via `repository_dispatch` (see Auto-deploy below). It no longer emails.
 - **Live "freshen" (instant for visitors):** detail pages re-fetch `/api/experience?slug=&lang=` on load (Cloud Function `experiencePublic`) and patch the DOM with pre-rendered HTML fragments read live from Firestore, so edits show in seconds without waiting for the rebuild. It picks the doc whose `sites` matches the requested lang.
+
+**Mirror rule:** `renderFragments` in `functions/index.js` re-implements the site helpers that shape the detail page: `src/lib/geo.ts` (`placeText`), `src/lib/editions.ts` (`isPast`, seasons text), `src/lib/experienceText.ts` (`pitchOf`, `highlightText`). Change one without the other and the page shows the new text, then flips back to the old one a second later when the freshen lands. A mirror change needs `firebase deploy --only "functions:theglobal"` (the user's action).
+
+Display helpers (all in `src/lib/`):
+- `geo.ts`: city → country map (es/en) driven by the doc's **`cities`** array (not `destinations`); `countriesOf()` feeds the card, the filters and `placeText()` ("Viena, Austria" for one country, "Bélgica · Francia" for several). A city missing from the map logs a build warning: add it.
+- `editions.ts`: `isPast()`; a trip whose editions are all past shows "Próxima edición por anunciar" and sorts last.
+- `experienceText.ts`: in most trips `summary`, `description` and `leader.narrative` are the same first-person text, so when the summary is the guide's voice the hero, card, meta description and JSON-LD use `rationale.importance` instead (and that box is not repeated below). The leader box is labelled "La voz de este viaje"; the imported highlight "Pre-work curado: N recursos" renders as "N lecturas y películas para llegar con contexto".
 
 **Extended `Experience` model** (beyond the base fields; see `src/data/experiences.ts`): `sites: ('en'|'es')[]` (which language site it publishes to; empty = both, loader filters by build `LANG`), `editions: [{season:'summer'|'winter',startDate,endDate}]` (2 seasonal dates/trip, all 2027, same in ES/EN), `videoUrl` (YouTube lite-embed), `layout` + `sections[]` (accordions), `collaborators[]`, `eventGallery[]`, `testimonials[]`, `included`/`notIncluded`. The EN versions of the 16 Spanish trips are **separate docs** `exp-<slug>-en` (same slug, `sites:['en']`, translated content).
 
@@ -93,9 +102,10 @@ Because the site is static, marketplace changes need a rebuild. Two mechanisms c
 
 Everything lives in **one Firebase project: `gen-lang-client-0345505794`**, shared by this site, Aliados, and (historically) Viajes.
 
-- **Functions codebases are split** to avoid clobbering: this site's functions (`functions/`, `submitLead` + `onExperienceChange`) use codebase **`theglobal`**; Aliados' `api` uses codebase **`default`**. Always deploy scoped: `firebase deploy --only "functions:theglobal"`. If a deploy asks to delete functions from the other codebase, answer **N**.
+- **Functions codebases are split** to avoid clobbering: this site's functions (`functions/index.js`: `submitLead` `/api/lead`, `onExperienceChange`, `experiencePublic` `/api/experience`, `marketplaceVotes` `/api/votes`, `waitlist` `/api/waitlist`) use codebase **`theglobal`**; Aliados' `api` uses codebase **`default`**. Always deploy scoped: `firebase deploy --only "functions:theglobal"`. If a deploy asks to delete functions from the other codebase, answer **N**.
 - **Firestore rules live in `Aliados-GlobalSchool-main/firestore.rules`**, not here, and target the non-default DB. Aliados' `firebase.json` needs a `firestore` block with `"database": "ai-studio-..."` for `firebase deploy --only firestore:rules` to actually deploy them.
 - **Service-account key** (`gen-lang-client-*-firebase-adminsdk-*.json`) sits at the repo root, is `.gitignore`d, and is required for build-time Firestore reads and for `migration/*.mjs` scripts. Never commit or deploy it (hosting only serves `dist-en`/`dist-es`).
+- **Votes** (`marketplaceVotes`) dedupe by a hash of the first `X-Forwarded-For` entry: Firebase Hosting (Fastly) drops any client-sent value, so it is the real visitor IP (verified 27-dic-2026 by sending a fake header).
 - **Email** uses Acumbamail SMTP via secrets `TGS_SMTP_USER` / `TGS_SMTP_PASS` (dedicated to this project's functions, from `hello@theglobal.school`). `submitLead` handles the contact form (`/api/lead` rewrite).
 - **Hosting auto-deploys via CI** (see below). **Cloud Functions and the Aliados panel deploy manually** and are the user's action — the Firebase CLI token expires often mid-session; when it does, hand the user `firebase login --reauth` + the scoped deploy command rather than retrying.
 
