@@ -5,7 +5,6 @@ import { loadExperiences } from '../lib/experiences';
 import ExperienceFilters from '../components/ExperienceFilters.astro';
 import ExperienceCard from '../components/ExperienceCard.astro';
 import PhotoTriptych from '../components/PhotoTriptych.astro';
-import { seasonsText } from '../lib/editions';
 import { LANG, BRAND, SELF_ORIGIN } from '../lib/site';
 
 const L = LANG === 'es';
@@ -22,10 +21,6 @@ const posts = (await getCollection('posts', (p) => p.data.lang === LANG))
   .filter((p) => p.data.hero)
   .sort((a, b) => (b.data.date || '').localeCompare(a.data.date || ''))
   .slice(0, 6);
-
-const fmtDate = (iso: string) =>
-  new Date(iso + 'T00:00:00').toLocaleDateString(L ? 'es-ES' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' });
-const price = (x: any) => (x.publicPrice === 0 ? `<span class="free">${L ? 'Gratis' : 'Free'}</span>` : `${x.currency} ${x.publicPrice.toLocaleString()}`);
 
 const t = {
   h1: L ? 'Viajes y Eventos Educativos para Líderes Globales' : 'Educational Programs for New Leaders',
@@ -167,6 +162,8 @@ const jsonLd = {
         counts = j.counts || {}; voted = j.voted || [];
       } catch (e) { /* sin conexión: mostrar en 0 */ }
 
+      // Títulos y URLs vienen de Firestore: se escapan antes de ir a innerHTML.
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
       const render = () => {
         const items = data
           .map((d) => ({ ...d, votes: counts[d.slug] || 0, mine: voted.includes(d.slug) }))
@@ -174,12 +171,12 @@ const jsonLd = {
           .slice(0, 6);
         el.innerHTML = items.map((x) => `
           <div class="voted-card">
-            <a href="${x.url}" class="vc-media"><img src="${x.cover}" alt="${x.title}" loading="lazy"></a>
+            <a href="${esc(x.url)}" class="vc-media"><img src="${esc(x.cover)}" alt="${esc(x.title)}" loading="lazy"></a>
             <div class="vc-body">
-              <a href="${x.url}"><h3>${x.title}</h3></a>
+              <a href="${esc(x.url)}"><h3>${esc(x.title)}</h3></a>
               <div class="vc-foot">
-                <span class="vc-count"><b>${x.votes}</b> ${votesTxt}</span>
-                <button class="vc-btn" data-slug="${x.slug}" ${x.mine ? 'disabled' : ''}>${x.mine ? votedTxt + ' ✓' : voteTxt}</button>
+                <span class="vc-count"><b>${Number(x.votes) || 0}</b> ${votesTxt}</span>
+                <button class="vc-btn" data-slug="${esc(x.slug)}" ${x.mine ? 'disabled' : ''}>${x.mine ? votedTxt + ' ✓' : voteTxt}</button>
               </div>
             </div>
           </div>`).join('');
