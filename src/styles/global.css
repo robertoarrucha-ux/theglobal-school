@@ -67,6 +67,16 @@ h3 { font-size: 1.35rem; }
 .nav a { color: var(--ink-soft); font-family: var(--font-head); font-weight: 500; font-size: .95rem; margin-left: 1.4rem; }
 .nav a.lang-switch { color: var(--brand); border: 1px solid var(--brand); border-radius: 999px; padding: .25rem .8rem; }
 .nav a.lang-switch:hover { background: var(--brand); color: #fff; text-decoration: none; }
+.nav a.nav-cta { background: var(--brand); color: #fff; border-radius: 999px; padding: .35rem .95rem; }
+.nav a.nav-cta:hover { background: var(--brand-deep); text-decoration: none; }
+/* Móvil: la marca arriba y el menú en una fila que se desliza, sin cortar enlaces. */
+@media (max-width: 760px) {
+  .site-header .inner { flex-wrap: wrap; gap: .5rem; padding-top: .7rem; padding-bottom: .6rem; }
+  .nav { display: flex; align-items: center; gap: 1.1rem; width: 100%; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding-bottom: .15rem; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { margin-left: 0; font-size: .9rem; flex: 0 0 auto; }
+  .nav a.nav-cta { display: none; }
+}
 
 /* Home hero */
 .home-hero { background: linear-gradient(180deg, var(--bg-soft), var(--bg)); border-bottom: 1px solid var(--line); }

@@ -15,7 +15,8 @@ export const BRAND = 'The New Global School';
 
 export const UI: Record<Lang, {
   tagline: string;
-  nav: { label: string; href: string }[];
+  // Menú único de todo el sitio (páginas claras y oscuras). cta = botón destacado.
+  nav: { label: string; href: string; cta?: boolean }[];
   latest: string;
   footer: string;
   langSwitch: string;
@@ -23,10 +24,10 @@ export const UI: Record<Lang, {
   en: {
     tagline: 'Education & Events for Global Leaders',
     nav: [
-      { label: 'Home', href: '/' },
-      { label: 'Blog', href: '/#blog' },
+      { label: 'Experiences', href: '/experiences/' },
+      { label: 'Blog', href: '/blog/' },
       { label: 'About', href: '/about-us/' },
-      { label: 'Europe', href: '/europe/' },
+      { label: 'Become an ally', href: '/partners/', cta: true },
     ],
     latest: 'Latest articles',
     footer: 'Education and events for leaders in government and business. Since 2010, Vienna.',
@@ -35,10 +36,10 @@ export const UI: Record<Lang, {
   es: {
     tagline: 'Educación y Eventos para Líderes Globales',
     nav: [
-      { label: 'Inicio', href: '/' },
-      { label: 'Blog', href: '/#blog' },
-      { label: 'Nosotros', href: '/about-us/' },
-      { label: 'Alianzas', href: '/alianzas/' },
+      { label: 'Experiencias', href: '/experiencias/' },
+      { label: 'Blog', href: '/blog/' },
+      { label: 'Nosotros', href: '/nosotros/' },
+      { label: 'Únete como aliado', href: '/aliados/', cta: true },
     ],
     latest: 'Últimos artículos',
     footer: 'Educación y eventos para líderes de gobierno y empresa. Desde 2010, Viena.',

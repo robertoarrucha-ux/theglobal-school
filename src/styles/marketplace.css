@@ -581,3 +581,6 @@ html[lang="es"] .home-hero { max-width: 1120px; }
 .mkt a.xp-cta-wa:hover { color: var(--txt); }
 .mkt a.xp-cta-sheet:hover { color: var(--purple-bright); }
 .mkt a.xp-cta-ind-link { color: var(--purple-bright); }
+.ally-wa { margin: 1rem 0 0; font-size: .95rem; }
+.mkt .ally-wa a { color: var(--txt-soft); text-decoration: underline; text-underline-offset: 3px; }
+.mkt .ally-wa a:hover { color: #fff; }

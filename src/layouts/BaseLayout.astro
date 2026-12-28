@@ -51,8 +51,9 @@ const L = LANG === 'es';
       <div class="inner">
         <a href="/" class="brand-mark">The <span>New Global</span> School</a>
         <nav class="nav">
-          {ui.nav.map((n) => <a href={n.href}>{n.label}</a>)}
+          {ui.nav.filter((n) => !n.cta).map((n) => <a href={n.href}>{n.label}</a>)}
           <a class="lang-switch" href={OTHER_ORIGIN[LANG] + '/'}>{ui.langSwitch}</a>
+          {ui.nav.filter((n) => n.cta).map((n) => <a class="nav-cta" href={n.href}>{n.label}</a>)}
         </nav>
       </div>
     </header>
