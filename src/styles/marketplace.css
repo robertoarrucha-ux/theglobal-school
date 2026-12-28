@@ -267,7 +267,7 @@
 .xp-card .body { padding: 1.2rem 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
 .xp-card .meta { font-size: .8rem; color: var(--txt-soft); display: flex; gap: .5rem; flex-wrap: wrap; }
 .xp-card h3 { font-size: 1.35rem; }
-.xp-card .summary { color: var(--txt-soft); font-size: .92rem; flex: 1; }
+.xp-card .summary { color: var(--txt-soft); font-size: .92rem; flex: 1; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .xp-card .foot { display: flex; align-items: center; justify-content: space-between; margin-top: .6rem; padding-top: .8rem; border-top: 1px solid var(--line); }
 .xp-price { font-weight: 700; font-size: 1.1rem; }
 .xp-price .free { color: var(--yellow); }

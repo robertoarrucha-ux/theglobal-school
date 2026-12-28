@@ -4,6 +4,7 @@
 import { seasonsText } from '../lib/editions';
 import { LANG } from '../lib/site';
 import { countriesOf, placeText } from '../lib/geo';
+import { pitchOf } from '../lib/experienceText';
 const { x, base } = Astro.props as { x: any; base: string };
 const L = LANG === 'es';
 const countries = countriesOf(x, LANG);
@@ -25,7 +26,7 @@ const search = `${x.title} ${x.summary || ''} ${countries.join(' ')} ${x.city ||
   <div class="body">
     <div class="meta"><span>📍 {placeText(x, LANG)}</span><span>·</span><span>🗓 {seasonsText(x, L)}</span></div>
     <h3>{x.title}</h3>
-    <p class="summary">{x.summary}</p>
+    <p class="summary">{pitchOf(x)}</p>
     <div class="foot">
       <span class="xp-price consult">{L ? 'A consultar' : 'On request'}</span>
       <span class="xp-pub">{x.publisher?.type === 'tgs' ? 'TNGS' : x.publisher?.name}</span>

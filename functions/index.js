@@ -203,6 +203,17 @@ function placeText(x, lang) {
   if (cs.length <= 1) return [x.city, cs[0] || x.country].filter(Boolean).join(', ');
   return cs.join(' · ');
 }
+// Espejo de src/lib/experienceText.ts: si el resumen es la voz del guía, la portada usa
+// "Importancia"; y "Pre-work curado: N recursos" dicho para el viajero.
+const sameStart = (a, b) => !!a && !!b && String(a).trim().slice(0, 60) === String(b).trim().slice(0, 60);
+function pitchOf(x) {
+  return x.rationale && x.rationale.importance && sameStart(x.summary, x.leader && x.leader.narrative) ? x.rationale.importance : (x.summary || '');
+}
+function highlightText(h, L) {
+  const m = String(h).match(/^(?:Pre-work curado|Curated pre-work):\s*(\d+)/i);
+  if (!m) return h;
+  return L ? `${m[1]} lecturas y películas para llegar con contexto` : `${m[1]} books and films to arrive with context`;
+}
 // Espejo de isPast() en src/lib/editions.ts: sin ediciones futuras y con la fecha vencida.
 function isPast(x) {
   const today = new Date().toISOString().slice(0, 10);
@@ -249,7 +260,7 @@ function renderFragments(x, lang) {
   const price = Number(x.publicPrice) === 0
     ? (L ? 'Gratis' : 'Free')
     : `${esc(x.currency || '')} ${Number(x.publicPrice || 0).toLocaleString()}<span class="cur"> / ${L ? 'persona' : 'person'}</span>`;
-  const highlights = a(x.highlights).map((h) => `<li>${esc(h)}</li>`).join('');
+  const highlights = a(x.highlights).map((h) => `<li>${esc(highlightText(h, L))}</li>`).join('');
 
   const sections = a(x.sections).length
     ? (x.description ? `<p class="xp-lead">${esc(x.description)}</p>` : '') +
@@ -283,7 +294,7 @@ function renderFragments(x, lang) {
       `</div>`;
   }
 
-  return { title: x.title || '', summary: x.summary || '', meta, price, highlights, sections, collaborators, gallery, testimonials, inclusions };
+  return { title: x.title || '', summary: pitchOf(x), meta, price, highlights, sections, collaborators, gallery, testimonials, inclusions };
 }
 
 export const experiencePublic = onRequest(

@@ -2,6 +2,7 @@
 import MarketplaceLayout from '../../layouts/MarketplaceLayout.astro';
 import { isPast } from '../../lib/editions';
 import { placeText } from '../../lib/geo';
+import { pitchOf, importanceInHero, highlightText } from '../../lib/experienceText';
 import { loadExperiences } from '../../lib/experiences';
 import { LANG, SELF_ORIGIN } from '../../lib/site';
 import { getEntry, render } from 'astro:content';
@@ -44,7 +45,7 @@ const ytId = youtubeId(x.videoUrl || (x.publisher?.type === 'tgs' ? DEFAULT_TGS_
 // If a video has no known date (nor x.videoUploadDate) we skip the JSON-LD entirely:
 // better no structured data than structured data missing a required field.
 const videoUploadDate = videoUploadDateIso(x.videoUploadDate || (ytId ? VIDEO_UPLOAD_DATES[ytId] : ''));
-const videoLd = ytId && videoUploadDate ? { '@context': 'https://schema.org', '@type': 'VideoObject', name: x.title, description: x.summary || x.title, thumbnailUrl: [`https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`], uploadDate: videoUploadDate, embedUrl: `https://www.youtube.com/embed/${ytId}`, contentUrl: `https://www.youtube.com/watch?v=${ytId}` } : null;
+const videoLd = ytId && videoUploadDate ? { '@context': 'https://schema.org', '@type': 'VideoObject', name: x.title, description: pitchOf(x) || x.title, thumbnailUrl: [`https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`], uploadDate: videoUploadDate, embedUrl: `https://www.youtube.com/embed/${ytId}`, contentUrl: `https://www.youtube.com/watch?v=${ytId}` } : null;
 
 // "Your complete experience": trips use program lists or the standard default;
 // events only show what the ally filled in (no trip default).
@@ -57,7 +58,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': x.type === 'evento' ? 'Event' : 'TouristTrip',
   name: x.title,
-  description: x.summary || x.title,
+  description: pitchOf(x) || x.title,
   startDate: x.startDate,
   ...(x.endDate ? { endDate: x.endDate } : {}),
   image: new URL(x.coverImageUrl, Astro.site).href,
@@ -82,7 +83,7 @@ const jsonLd = {
   organizer: { '@type': 'Organization', name: 'The New Global School' },
 };
 ---
-<MarketplaceLayout title={`${x.title}, The New Global School`} description={x.summary} ogImage={x.coverImageUrl}>
+<MarketplaceLayout title={`${x.title}, The New Global School`} description={pitchOf(x)} ogImage={x.coverImageUrl}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   {videoLd && <script type="application/ld+json" set:html={JSON.stringify(videoLd)} />}
 
@@ -91,7 +92,7 @@ const jsonLd = {
     <div class="mkt-wrap inner">
       <span class={`xp-badge ${x.type}`}>{x.type === 'evento' ? 'Event' : 'Trip'}</span>
       <h1 data-fresh="title" style="font-size:clamp(2.2rem,5vw,3.6rem);margin:.6rem 0">{x.title}</h1>
-      <p data-fresh="summary" style="color:var(--txt-soft);max-width:640px">{x.summary}</p>
+      <p data-fresh="summary" style="color:var(--txt-soft);max-width:640px">{pitchOf(x)}</p>
       <p data-fresh="meta" style="color:var(--txt-soft);font-size:.9rem;margin-top:1rem">📍 {x.venue ? x.venue + ' · ' : ''}{placeText(x, LANG)} &nbsp;·&nbsp; 🗓 {seasonsText(x, false)} &nbsp;·&nbsp; 🗣 {x.language}</p>
     </div>
   </section>
@@ -168,7 +169,7 @@ const jsonLd = {
 
       {x.leader && (
         <figure class="xp-leader glass">
-          <p class="xp-leader-label">🏛️ Your historical guide</p>
+          <p class="xp-leader-label">🏛️ The voice of this journey</p>
           <blockquote>{x.leader.narrative}</blockquote>
           <figcaption>{x.leader.name} · <span>{x.leader.title}</span></figcaption>
         </figure>
@@ -221,7 +222,7 @@ const jsonLd = {
         <>
           <h2>🎯 Why this journey</h2>
           <div class="xp-rationale">
-            <div class="glass"><h4>Why it matters</h4><p>{x.rationale.importance}</p></div>
+            {!importanceInHero(x) && <div class="glass"><h4>Why it matters</h4><p>{x.rationale.importance}</p></div>}
             <div class="glass"><h4>What you'll learn</h4><p>{x.rationale.learning}</p></div>
             <div class="glass"><h4>Relevance</h4><p>{x.rationale.relevance}</p></div>
           </div>
@@ -229,7 +230,7 @@ const jsonLd = {
       )}
 
       <h2>✨ Highlights</h2>
-      <ul class="xp-highlights" data-fresh="highlights">{x.highlights.map((h: string) => <li>{h}</li>)}</ul>
+      <ul class="xp-highlights" data-fresh="highlights">{x.highlights.map((h: string) => <li>{highlightText(h, LANG === 'es')}</li>)}</ul>
 
       {x.itinerary && x.itinerary.length > 0 ? (
         <>
