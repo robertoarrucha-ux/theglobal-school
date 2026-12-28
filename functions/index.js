@@ -329,18 +329,10 @@ function votesDb() {
   const app = getApps().length ? getApps()[0] : initializeApp();
   return getFirestore(app, VOTES_DB);
 }
-// DIAGNÓSTICO TEMPORAL (27-dic-2026): ¿en qué posición de X-Forwarded-For llega la IP real
-// detrás de Firebase Hosting? Solo con la cabecera x-tngs-diag (la manda el equipo con curl);
-// registra la cadena con cada IP enmascarada (primer octeto), nunca IPs completas. Quitar
-// cuando ipHashOf use la posición correcta.
-function logForwardedShape(req) {
-  if (req.headers['x-tngs-diag'] !== '1') return;
-  const mask = (ip) => ip.trim().replace(/^(\d+)\..*$/, '$1.x.x.x').replace(/^([0-9a-f]+):.*$/i, '$1:…');
-  const xf = (req.headers['x-forwarded-for'] || '').toString().split(',').map(mask);
-  console.log('[votes-diag]', JSON.stringify({ xff: xf, n: xf.length, reqIp: mask(req.ip || ''), headers: Object.keys(req.headers).filter((h) => /ip|forward|client|fastly|cdn/i.test(h)) }));
-}
+// Firebase Hosting (Fastly) descarta el X-Forwarded-For que manda el cliente y pone el suyo:
+// el primer elemento es la IP real del visitante. Comprobado el 27-dic-2026 mandando una
+// cabecera falsa con curl: no llegó a la función.
 function ipHashOf(req) {
-  logForwardedShape(req);
   const xf = (req.headers['x-forwarded-for'] || '').toString().split(',')[0].trim();
   const ip = xf || req.ip || 'unknown';
   return crypto.createHash('sha256').update(ip + VOTE_SALT).digest('hex').slice(0, 40);
