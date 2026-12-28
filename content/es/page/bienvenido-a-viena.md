@@ -162,8 +162,6 @@ Por lo que te recomendamos que sigas las siguientes medidas para poder verificar
 - [Firma tu contrato](#)
 - [Cubre la totalidad de tu programa](#)
 
-
-
 **!Felicidades!, ya tienes un lugar asegurado. Envía la siguiente documentación vía correo a *hello@theglobal.school*:**
 
 **1.** El nombre de tu programa, fecha del programa, la opción de programa que eliges, y en caso de incluir vuelos, las fechas de ida y regreso.

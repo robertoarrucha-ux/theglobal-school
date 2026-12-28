@@ -128,6 +128,9 @@ GAP_REDIRECTS = {
         # 404 GSC (drilldown 2026-08-15)
         ("/invitation-masterclass/", "/"),
         ("/purpose-driven-leader/", "/"),
+        # Páginas protegidas con contraseña en WordPress: sin contenido (27-dic-2026).
+        ("/community/", "/"), ("/community", "/"),
+        ("/tools2/", "/"), ("/tools2", "/"),
     ],
     "es": [
         ("/tag/**", "/"),
@@ -135,6 +138,11 @@ GAP_REDIRECTS = {
         ("/404-2/", "/"),
         ("/es.theglobal.school/", "/"),
         ("/welcome/", "/"),
+        # Vacía tras la migración (solo tenía un bloque de Divi): la vigente es la de aliados.
+        ("/inicia-como-representante/", "/aliados/"), ("/inicia-como-representante", "/aliados/"),
+        # Protegidas con contraseña en WordPress: sin contenido (27-dic-2026).
+        ("/herramientas/", "/"), ("/herramientas", "/"),
+        ("/comunidad/", "/"), ("/comunidad", "/"),
         # Latin American Leaders Awards: el premio lo organiza Pro-Latam -> 301 a su sitio oficial.
         ("/latin-america-leaders-awards/", "https://awards.pro-latam.org/"),
         ("/latin-america-leaders-awards", "https://awards.pro-latam.org/"),

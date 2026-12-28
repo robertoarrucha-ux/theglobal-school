@@ -24,8 +24,6 @@ images: ["/media/2019/11/facebook-icon.webp", "/media/2019/11/instagram-icon.web
 
 ---
 
-
-
 Como en muchos países, el gobierno del Reino Unido se apresura a adoptar enfoques tecnológicos para la crisis del coronavirus. 
 
 El gobierno persigue enfoques internos basados ​​en software, así como asociaciones con importantes empresas tecnológicas como Apple y Google (del programa de espionaje internacional Five Eyes), y la firma de vigilancia respaldada por la CIA Palantir.

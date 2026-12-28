@@ -71,8 +71,6 @@ Por favor envíanos copia de tu transferencia a: ***hello@theglobal.school*** me
 
 **Dirección de Banco:** Av. 3   Calle 5  No. 326 Col. Centro. Córdoba, Veracruz. MEXICO. 94500
 
-
-
 ---
 
 **En la SEGUNDA PÁGINA DE TU CARTA DE ACEPTACIÓN encontrarás el listado de lo que incluye tu programa y el monto total a contribuir.**
@@ -193,8 +191,6 @@ Por lo que te recomendamos que sigas las siguientes medidas para poder verificar
 - [Ya salvé mi lugar ¿Qué sigue?](#)
 - [Firma tu contrato](#)
 - [Cubre la totalidad de tu programa](#)
-
-
 
 **!Felicidades!, ya tienes un lugar asegurado. Envía la siguiente documentación vía correo a *hello@theglobal.school*:**
 

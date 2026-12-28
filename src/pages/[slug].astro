@@ -28,6 +28,8 @@ export async function getStaticPaths() {
     // Mujeres Autenticas lo organiza Pro-Latam: su pagina viva es la categoria
     // en awards.pro-latam.org, no esta.
     'mujeres-autenticas',
+    // Vacías o protegidas con contraseña en WordPress: 301 a aliados / home (27-dic-2026).
+    'inicia-como-representante', 'herramientas', 'comunidad', 'community', 'tools2',
   ]);
   const posts = await getCollection('posts', (e) => e.data.lang === LANG);
   const pages = await getCollection('pages', (e) => e.data.lang === LANG);

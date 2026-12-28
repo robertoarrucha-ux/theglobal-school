@@ -150,6 +150,16 @@
           "type": 301
         },
         {
+          "source": "/community",
+          "destination": "/",
+          "type": 301
+        },
+        {
+          "source": "/community/",
+          "destination": "/",
+          "type": 301
+        },
+        {
           "source": "/como-ayudar-a-guatemala/",
           "destination": "/como-ayudar-ante-un-desastre-natural/",
           "type": 301
@@ -575,6 +585,16 @@
           "type": 301
         },
         {
+          "source": "/tools2",
+          "destination": "/",
+          "type": 301
+        },
+        {
+          "source": "/tools2/",
+          "destination": "/",
+          "type": 301
+        },
+        {
           "source": "/transforming-culture/",
           "destination": "https://theglobal.school/cultural-transformation-by-leaders/",
           "type": 301
@@ -839,6 +859,16 @@
           "type": 301
         },
         {
+          "source": "/comunidad",
+          "destination": "/",
+          "type": 301
+        },
+        {
+          "source": "/comunidad/",
+          "destination": "/",
+          "type": 301
+        },
+        {
           "source": "/confirmacion-de-postulacion-latam-awards",
           "destination": "https://awards.pro-latam.org/",
           "type": 301
@@ -989,6 +1019,16 @@
           "type": 301
         },
         {
+          "source": "/herramientas",
+          "destination": "/",
+          "type": 301
+        },
+        {
+          "source": "/herramientas/",
+          "destination": "/",
+          "type": 301
+        },
+        {
           "source": "/historia-sobre-la-extincion-humana/",
           "destination": "https://es.theglobal.school/carta-a-la-humanidad-desde-2100/",
           "type": 301
@@ -1011,6 +1051,16 @@
         {
           "source": "/ideologia/",
           "destination": "https://es.theglobal.school/el-capitalismo-ha-muerto/",
+          "type": 301
+        },
+        {
+          "source": "/inicia-como-representante",
+          "destination": "/aliados/",
+          "type": 301
+        },
+        {
+          "source": "/inicia-como-representante/",
+          "destination": "/aliados/",
           "type": 301
         },
         {

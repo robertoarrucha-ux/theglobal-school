@@ -98,9 +98,3 @@ Una cosa que fue muy útil que podemos explorar más a fondo es cómo podemos ce
 La experiencia en general fue muy nutritiva: mantuvimos conversaciones nutritivas para volver a conectarnos con la sabiduría de los indígenas. ¿Cómo entendemos el cerebro humano y cómo las redes digitales nos conectan a cada uno de nosotros en un ámbito virtual de aprendizaje y educación para la sabiduría y la prosperidad y la regeneración de la sabiduría de la naturaleza? En este momento, todos nos estamos conectando más rápido que las partículas de luz a través de las pantallas de nuestras cámaras digitales. ¿A dónde iremos desde aquí? ¿Qué preguntas nos llevarán al siguiente paso?
 
 ##### [Naomi Joy Smith](https://medium.com/@phoresced?source=post_page-----9014c8366b70----------------------)
-
-##### [Naomi Joy Smith](https://medium.com/@phoresced?source=post_page-----9014c8366b70----------------------)
-
-[/et\_pb\_text][/et\_pb\_column]  
-[/et\_pb\_row]  
-[/et\_pb\_section]

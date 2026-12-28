@@ -20,8 +20,7 @@ images: []
 
 **Gabriela Rocha****Co-founder & COO – [Laboratoria](https://www.laboratoria.la/)  
 Ciudad de México, México**  
-  
-  
+
 **Tu Campo de Estudio o Especialización**Psicología y Desarrollo Internacional
 
 **¿Qué hacen y por qué?**Yo soy co-fundadora y COO de Laboratoria, organización cuya misión es impulsar a mujeres latinoamericanas que sueñan con un futuro mejor a comenzar y crecer una carrera transformadora en tecnología. En Laboratoria, seleccionamos mujeres con alto potencial que no tuvieron acceso a educación superior de calidad, las formamos en desarrollo web y diseño de experiencia de usuario y luego las conectamos con oportunidades de trabajo en la industria de tecnología.

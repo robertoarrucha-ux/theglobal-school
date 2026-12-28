@@ -29,7 +29,7 @@ cta:
   whatsapp: "Hola, leí Mujeres Auténticas en The New Global School y quiero postularme a los Latin American Leaders Awards 2027."
 ---
 
-Nos dimos a la tarea de pedirle a 13 mujeres de [nuestra comunidad](/comunidad/) que nos ayudaran a responder esta pregunta, compartiendo sus consejos para ser una mujer auténtica.
+Nos dimos a la tarea de pedirle a 13 mujeres de nuestra comunidad que nos ayudaran a responder esta pregunta, compartiendo sus consejos para ser una mujer auténtica.
 
 Consejos reales de 13 mujeres reales que enfrentan una vida real. No queremos compartir sueños imposibles ni roles que parecen hacerte sentir menos, tampoco historias que victimicen o que creen presiones sociales.
 

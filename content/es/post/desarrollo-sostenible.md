@@ -28,8 +28,6 @@ Por lo tanto, hasta inicios del siglo XX, los factores críticos como la minerí
 
 El  **“día de la deuda ecológica”**  es la fecha que da cuenta de que hemos consumido los recursos del año en curso. En 1970 se advierte por primera vez que dichos recursos fueron consumidos antes de terminar el año (29 de diciembre de 1970). De ahí en adelante la deuda con el planeta no ha dejado de crecer:
 
-
-
 La combinación de los dos gráficos refuerza la hipótesis de que «una mayor población, mayor riesgo ambiental». Sin embargo, aunque en términos absolutos, esa relación es corroborable, a la hora de desagregar el mundo en regiones y países, la hipótesis comienza a requerir más variables:
 
 []()
