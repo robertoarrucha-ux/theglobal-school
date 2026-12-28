@@ -3,15 +3,17 @@
 // del home en dos mitades: el marcado es el mismo en ambas y no debe divergir.
 import { seasonsText } from '../lib/editions';
 import { LANG } from '../lib/site';
+import { countriesOf, placeText } from '../lib/geo';
 const { x, base } = Astro.props as { x: any; base: string };
 const L = LANG === 'es';
-const search = `${x.title} ${x.summary || ''} ${x.country || ''} ${x.city || ''} ${(x.cities || []).join(' ')}`.toLowerCase();
+const countries = countriesOf(x, LANG);
+const search = `${x.title} ${x.summary || ''} ${countries.join(' ')} ${x.city || ''} ${(x.cities || []).join(' ')}`.toLowerCase();
 ---
 <a
   class="xp-card"
   href={`${base}/${x.slug}/`}
   data-type={x.type}
-  data-country={x.country || ''}
+  data-country={countries.join('|')}
   data-duration={x.durationDays || ''}
   data-format={x.format || ''}
   data-search={search}
@@ -21,7 +23,7 @@ const search = `${x.title} ${x.summary || ''} ${x.country || ''} ${x.city || ''}
     <span class={`xp-badge ${x.type}`}>{x.type === 'evento' ? (L ? 'Evento' : 'Event') : (L ? 'Viaje' : 'Trip')}</span>
   </div>
   <div class="body">
-    <div class="meta"><span>📍 {x.city}, {x.country}</span><span>·</span><span>🗓 {seasonsText(x, L)}</span></div>
+    <div class="meta"><span>📍 {placeText(x, LANG)}</span><span>·</span><span>🗓 {seasonsText(x, L)}</span></div>
     <h3>{x.title}</h3>
     <p class="summary">{x.summary}</p>
     <div class="foot">

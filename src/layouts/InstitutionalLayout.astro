@@ -17,7 +17,7 @@ const bodyHtml = inst?.bodyMarkdown ? marked.parse(inst.bodyMarkdown, { breaks: 
 const STATS = [
   { value: '+200K', label: L ? 'Comunidad en redes' : 'Social media community' },
   { value: '+600', label: L ? 'Ex participantes' : 'Alumni & associates' },
-  { value: '15', label: L ? 'Años de experiencia' : 'Years of experience' },
+  { value: YEARS_ACTIVE, label: L ? 'Años de experiencia' : 'Years of experience' },
   { value: '+200', label: L ? 'Viajes y eventos realizados' : 'Trips & events held' },
   { value: '4', label: L ? 'Premios y reconocimientos' : 'Awards & recognitions' },
 ];
@@ -44,6 +44,7 @@ const jsonLd = {
   url: 'https://theglobal.school',
   ...(inst?.team?.length ? { employee: inst.team.map((t) => ({ '@type': 'Person', name: t.name, jobTitle: t.role })) } : {}),
 };
+import { YEARS_ACTIVE } from '../data/social-proof';
 ---
 <MarketplaceLayout title={d.seoTitle || d.title} description={d.description} canonical={d.canonical} ogImage={socialImage(d)}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

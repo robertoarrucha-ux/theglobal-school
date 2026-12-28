@@ -165,6 +165,44 @@ function fmtDate(iso, locale) {
   try { return new Date(iso + 'T00:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' }); }
   catch { return iso || ''; }
 }
+// Espejo de src/lib/geo.ts (países que visita cada experiencia, desde sus destinos).
+const GEO_K = {
+  at: { es: 'Austria', en: 'Austria' }, be: { es: 'Bélgica', en: 'Belgium' }, cz: { es: 'Chequia', en: 'Czechia' },
+  de: { es: 'Alemania', en: 'Germany' }, dk: { es: 'Dinamarca', en: 'Denmark' }, es: { es: 'España', en: 'Spain' },
+  fr: { es: 'Francia', en: 'France' }, gr: { es: 'Grecia', en: 'Greece' }, hu: { es: 'Hungría', en: 'Hungary' },
+  ie: { es: 'Irlanda', en: 'Ireland' }, it: { es: 'Italia', en: 'Italy' }, pl: { es: 'Polonia', en: 'Poland' },
+  se: { es: 'Suecia', en: 'Sweden' }, ch: { es: 'Suiza', en: 'Switzerland' }, uk: { es: 'Reino Unido', en: 'United Kingdom' },
+};
+const GEO_CITY = {
+  viena: 'at', vienna: 'at',
+  bruselas: 'be', brussels: 'be', gante: 'be', ghent: 'be', ypres: 'be', ieper: 'be', amberes: 'be', antwerp: 'be', passchendaele: 'be',
+  praga: 'cz', prague: 'cz',
+  berlin: 'de', munich: 'de', nuremberg: 'de', nurnberg: 'de', 'nuremberg (nurnberg)': 'de', aquisgran: 'de', aachen: 'de', maguncia: 'de', mainz: 'de', frankfurt: 'de',
+  copenhague: 'dk', copenhagen: 'dk',
+  madrid: 'es', toledo: 'es', yuste: 'es',
+  paris: 'fr', versalles: 'fr', versailles: 'fr', fontainebleau: 'fr', lyon: 'fr', alesia: 'fr', normandia: 'fr', normandy: 'fr',
+  somme: 'fr', verdun: 'fr', estrasburgo: 'fr', strasbourg: 'fr', beaune: 'fr', jura: 'fr', 'belleau': 'fr',
+  atenas: 'gr', athens: 'gr', corinto: 'gr', corinth: 'gr', nemea: 'gr', olimpia: 'gr', olympia: 'gr',
+  budapest: 'hu',
+  dublin: 'ie',
+  roma: 'it', rome: 'it', florencia: 'it', florence: 'it', siena: 'it', venecia: 'it', venice: 'it', bolonia: 'it', bologna: 'it',
+  milan: 'it', rubicon: 'it',
+  cracovia: 'pl', krakow: 'pl', auschwitz: 'pl',
+  estocolmo: 'se', stockholm: 'se',
+  ginebra: 'ch', geneva: 'ch', gruyeres: 'ch',
+  manchester: 'uk', liverpool: 'uk', ironbridge: 'uk', londres: 'uk', london: 'uk',
+};
+const geoNorm = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+function placeText(x, lang) {
+  const out = [];
+  for (const d of (Array.isArray(x.cities) ? x.cities : [])) {
+    const k = GEO_CITY[geoNorm(d)];
+    if (k && !out.includes(GEO_K[k][lang])) out.push(GEO_K[k][lang]);
+  }
+  const cs = out.length ? out : (x.country ? [x.country] : []);
+  if (cs.length <= 1) return [x.city, cs[0] || x.country].filter(Boolean).join(', ');
+  return cs.join(' · ');
+}
 // Espejo de isPast() en src/lib/editions.ts: sin ediciones futuras y con la fecha vencida.
 function isPast(x) {
   const today = new Date().toISOString().slice(0, 10);
@@ -207,7 +245,7 @@ function renderFragments(x, lang) {
   const dateStr = x.endDate ? `${fmtDate(x.startDate, locale)} – ${fmtDate(x.endDate, locale)}` : fmtDate(x.startDate, locale)
     + (isPast(x) ? (L ? ' · próxima edición por anunciar' : ' · next edition to be announced') : '');
 
-  const meta = `📍 ${x.venue ? esc(x.venue) + ' · ' : ''}${esc(x.city || '')}, ${esc(x.country || '')} &nbsp;·&nbsp; 🗓 ${esc(seasonsText(x, L))} &nbsp;·&nbsp; 🗣 ${esc(x.language || '')}`;
+  const meta = `📍 ${x.venue ? esc(x.venue) + ' · ' : ''}${esc(placeText(x, lang))} &nbsp;·&nbsp; 🗓 ${esc(seasonsText(x, L))} &nbsp;·&nbsp; 🗣 ${esc(x.language || '')}`;
   const price = Number(x.publicPrice) === 0
     ? (L ? 'Gratis' : 'Free')
     : `${esc(x.currency || '')} ${Number(x.publicPrice || 0).toLocaleString()}<span class="cur"> / ${L ? 'persona' : 'person'}</span>`;

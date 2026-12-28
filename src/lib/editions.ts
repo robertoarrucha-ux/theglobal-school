@@ -46,10 +46,9 @@ export function editionRows(x: any, es: boolean): { season: 'summer' | 'winter';
   const eds: Edition[] = Array.isArray(x?.editions) ? x.editions : [];
   const loc = es ? 'es-ES' : 'en-US';
   const fmtS = (iso: string) => new Date(iso + 'T00:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'short' });
-  // Verano primero, luego Invierno.
-  const order = { summer: 0, winter: 1 } as Record<string, number>;
+  // En orden de fecha: la salida más próxima primero.
   return [...eds]
-    .sort((a, b) => (order[a.season] ?? 9) - (order[b.season] ?? 9))
+    .sort((a, b) => a.startDate.localeCompare(b.startDate))
     .map((e) => ({
       season: e.season,
       label: `${SEASON[e.season] ? SEASON[e.season][es ? 'es' : 'en'] : ''} ${yearOf(e.startDate)}`.trim(),

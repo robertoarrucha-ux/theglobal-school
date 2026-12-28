@@ -157,15 +157,17 @@ const showAbout = !['/', '/nosotros', '/about-us'].includes(_p);
         var votedTxt = es ? 'Votado ✓' : 'Voted ✓';
         var countEl = box.querySelector('.xp-vote-count');
         var btn = box.querySelector('.xp-vote-btn');
+        // El conteo solo se muestra cuando hay votos: "0 votos" resta en vez de sumar.
+        var setCount = function (n) { n = Number(n) || 0; countEl.textContent = n; countEl.parentElement.style.display = n > 0 ? '' : 'none'; };
         fetch('/api/votes').then(function (r) { return r.json(); }).then(function (j) {
-          countEl.textContent = (j.counts && j.counts[slug]) || 0;
+          setCount(j.counts && j.counts[slug]);
           if (j.voted && j.voted.indexOf(slug) !== -1) { btn.disabled = true; btn.textContent = votedTxt; }
-        }).catch(function () { countEl.textContent = '0'; });
+        }).catch(function () { setCount(0); });
         btn.addEventListener('click', function () {
           btn.disabled = true;
           fetch('/api/votes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug: slug }) })
             .then(function (r) { return r.json(); }).then(function (j) {
-              if (j.votes != null) countEl.textContent = j.votes;
+              if (j.votes != null) setCount(j.votes);
               btn.textContent = votedTxt;
             }).catch(function () { btn.disabled = false; });
         });

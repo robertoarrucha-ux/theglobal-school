@@ -2,11 +2,17 @@
 // Filtros de experiencias (cliente): búsqueda + tipo + destino + duración + formato.
 // Opera sobre las .xp-card dentro del contenedor `scope`. Las opciones se derivan de los datos.
 import { LANG } from '../lib/site';
+import { countriesOf } from '../lib/geo';
 const { experiences = [], scope = '#grid' } = Astro.props as { experiences: any[]; scope?: string };
 const L = LANG === 'es';
-const countries = [...new Set(experiences.map((x) => x.country).filter(Boolean))].sort();
-const hasDuration = experiences.some((x) => x.durationDays);
-const hasFormat = experiences.some((x) => x.format);
+// Solo opciones que dan resultados: países que visita algún viaje, tramos de duración y
+// formatos presentes (un filtro con una sola opción no se muestra).
+const countries = [...new Set(experiences.flatMap((x) => countriesOf(x, LANG)))].sort((a, b) => a.localeCompare(b, LANG));
+const bucketOf = (d: number) => (d <= 1 ? '1' : d <= 4 ? '2-4' : d <= 7 ? '5-7' : '8');
+const buckets = new Set(experiences.filter((x) => x.durationDays).map((x) => bucketOf(Number(x.durationDays))));
+const formats = new Set(experiences.map((x) => x.format).filter(Boolean));
+const hasDuration = buckets.size > 1;
+const hasFormat = formats.size > 1;
 const tt = L
   ? { all: 'Todos', events: 'Eventos', trips: 'Viajes', search: 'Buscar por nombre o destino…', dest: 'Todos los destinos', dur: 'Cualquier duración', d1: '1 día', d24: '2 a 4 días', d57: '5 a 7 días', d8: '8+ días', fmt: 'Cualquier formato', presencial: 'Presencial', online: 'Online', hibrido: 'Híbrido', clear: 'Limpiar' }
   : { all: 'All', events: 'Events', trips: 'Trips', search: 'Search by name or destination…', dest: 'All destinations', dur: 'Any duration', d1: '1 day', d24: '2 to 4 days', d57: '5 to 7 days', d8: '8+ days', fmt: 'Any format', presencial: 'In person', online: 'Online', hibrido: 'Hybrid', clear: 'Clear' };
@@ -30,18 +36,18 @@ const tt = L
     {hasDuration && (
       <select class="xp-fil-select" data-fil="duration" aria-label={tt.dur}>
         <option value="">{tt.dur}</option>
-        <option value="1">{tt.d1}</option>
-        <option value="2-4">{tt.d24}</option>
-        <option value="5-7">{tt.d57}</option>
-        <option value="8">{tt.d8}</option>
+        {buckets.has('1') && <option value="1">{tt.d1}</option>}
+        {buckets.has('2-4') && <option value="2-4">{tt.d24}</option>}
+        {buckets.has('5-7') && <option value="5-7">{tt.d57}</option>}
+        {buckets.has('8') && <option value="8">{tt.d8}</option>}
       </select>
     )}
     {hasFormat && (
       <select class="xp-fil-select" data-fil="format" aria-label={tt.fmt}>
         <option value="">{tt.fmt}</option>
-        <option value="presencial">{tt.presencial}</option>
-        <option value="online">{tt.online}</option>
-        <option value="hibrido">{tt.hibrido}</option>
+        {formats.has('presencial') && <option value="presencial">{tt.presencial}</option>}
+        {formats.has('online') && <option value="online">{tt.online}</option>}
+        {formats.has('hibrido') && <option value="hibrido">{tt.hibrido}</option>}
       </select>
     )}
     <button class="xp-fil-clear" type="button">{tt.clear}</button>
@@ -69,7 +75,7 @@ const tt = L
       cards.forEach((c) => {
         const show =
           (state.type === 'all' || c.dataset.type === state.type) &&
-          (!state.country || c.dataset.country === state.country) &&
+          (!state.country || (c.dataset.country || '').split('|').includes(state.country)) &&
           (!state.duration || bucket(c.dataset.duration) === state.duration) &&
           (!state.format || c.dataset.format === state.format) &&
           (!state.q || (c.dataset.search || '').indexOf(state.q) !== -1);

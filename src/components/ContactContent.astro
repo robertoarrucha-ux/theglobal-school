@@ -57,10 +57,11 @@ const t = L
 const stats = [
   { value: '+200K', label: L ? 'Comunidad en redes' : 'Social media community' },
   { value: '+600', label: L ? 'Ex participantes' : 'Alumni & associates' },
-  { value: '15', label: L ? 'Años de experiencia' : 'Years of experience' },
+  { value: YEARS_ACTIVE, label: L ? 'Años de experiencia' : 'Years of experience' },
   { value: '+200', label: L ? 'Viajes y eventos' : 'Trips & events held' },
   { value: '4', label: L ? 'Premios' : 'Awards' },
 ];
+import { YEARS_ACTIVE } from '../data/social-proof';
 ---
 <section class="xp-detail-hero pd-hero contact-hero">
   <div class="mkt-wrap inner contact-hero-grid">

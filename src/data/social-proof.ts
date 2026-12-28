@@ -20,9 +20,12 @@ export interface ProofQuote {
 }
 export interface ProofLogo { name: string; src: string }
 
+/** Años desde la fundación (2010), calculados en cada build para que no queden viejos. */
+export const YEARS_ACTIVE = String(new Date().getFullYear() - 2010);
+
 /** Historial de la escuela. Cifras dadas por dirección, usadas también en la página institucional. */
 export const PROOF_STATS: ProofStat[] = [
-  { value: '15', es: 'años operando en Europa', en: 'years operating in Europe' },
+  { value: YEARS_ACTIVE, es: 'años operando en Europa', en: 'years operating in Europe' },
   { value: '+200', es: 'viajes y eventos realizados', en: 'trips and events delivered' },
   { value: '+600', es: 'ex participantes', en: 'past participants' },
   { value: '4', es: 'premios y reconocimientos', en: 'awards and recognitions' },
