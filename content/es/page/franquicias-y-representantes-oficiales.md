@@ -12,7 +12,7 @@ ogImage: "/media/2018/01/P1230494_LATINOMICS_FB-edited-PAGE.webp"
 hero: "/media/2020/07/Alexis-Consultant.webp"
 targetKeyword: "Franquicias y Representantes Oficiales"
 sourceUrl: "https://es.theglobal.school/franquicias-y-representantes-oficiales/"
-images: ["/media/2020/07/Alexis-Consultant.webp", "/media/2021/03/The-Global-School-Consultants-Collage-WEB.webp", "/media/2020/11/Mural.webp", "/media/2023/03/Top-Compliance-logo.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2023/07/Logotipo-Firma-club.webp", "/media/2023/06/Manuia-logo.webp", "/media/2022/10/Laboratoria-Logo.webp", "/media/2023/03/Cafam-logo.webp", "/media/2023/03/iap-logo.webp", "/media/2023/04/Climate-Reality-logo.webp", "/media/2023/06/Logo-CAGG.webp", "/media/2023/06/UAOM-logo.webp"]
+images: ["/media/2020/07/Alexis-Consultant.webp", "/media/2021/03/The-Global-School-Consultants-Collage-2027.webp", "/media/2020/11/Mural.webp", "/media/2023/03/Top-Compliance-logo.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2023/07/Logotipo-Firma-club.webp", "/media/2023/06/Manuia-logo.webp", "/media/2022/10/Laboratoria-Logo.webp", "/media/2023/03/Cafam-logo.webp", "/media/2023/03/iap-logo.webp", "/media/2023/04/Climate-Reality-logo.webp", "/media/2023/06/Logo-CAGG.webp", "/media/2023/06/UAOM-logo.webp"]
 ---
 # The New Global School
 
@@ -36,7 +36,7 @@ Nuestros programas han sido reconocidos por la Organización de las Naciones Uni
 
 **√ Prepara tu agenda:** Clases, Talleres, Reuniones bilaterales, Entrevistas, entrega de Reconocimientos, Cultura, Fiestas, y más.
 
-![The Global School Consultants](/media/2021/03/The-Global-School-Consultants-Collage-WEB.webp "The Global School Consultants")
+![The Global School Consultants](/media/2021/03/The-Global-School-Consultants-Collage-2027.webp "The Global School Consultants")
 
 ### **PROMOCIÓN Y SOPORTE**
 

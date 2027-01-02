@@ -12,7 +12,7 @@ ogImage: "/media/2020/12/Global-Consultants-Purpose-Driven-Community.webp"
 hero: "/media/2020/07/Alexis-Consultant.webp"
 targetKeyword: "Consultants & Educators"
 sourceUrl: "https://theglobal.school/global-consultants/"
-images: ["/media/2020/07/Alexis-Consultant.webp", "/media/2021/03/The-Global-School-Consultants-Collage-WEB.webp", "/media/2020/11/Mural.webp"]
+images: ["/media/2020/07/Alexis-Consultant.webp", "/media/2021/03/The-Global-School-Consultants-Collage-2027.webp", "/media/2020/11/Mural.webp"]
 ---
 # The Global School for New Leadership
 
@@ -38,7 +38,7 @@ images: ["/media/2020/07/Alexis-Consultant.webp", "/media/2021/03/The-Global-Sch
 
 **√ Income streams 100% guaranteed:**  More than 50,000 euros annually.
 
-![The Global School Consultants](/media/2021/03/The-Global-School-Consultants-Collage-WEB.webp "Years of Trust")
+![The Global School Consultants](/media/2021/03/The-Global-School-Consultants-Collage-2027.webp "Years of Trust")
 
 ### **PROMOTION READY**
 

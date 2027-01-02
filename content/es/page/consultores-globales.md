@@ -12,7 +12,7 @@ ogImage: "/media/2021/05/Global-Team.webp"
 hero: "/media/2020/07/Alexis-Consultant.webp"
 targetKeyword: "Consultores The Global School for Social Leaders"
 sourceUrl: "https://es.theglobal.school/consultores-globales/"
-images: ["/media/2020/07/Alexis-Consultant.webp", "/media/2021/03/The-Global-School-Consultants-Collage-WEB.webp", "/media/2020/11/TheGlobal.School-Platform-1.webp", "/media/2020/11/Mural.webp"]
+images: ["/media/2020/07/Alexis-Consultant.webp", "/media/2021/03/The-Global-School-Consultants-Collage-2027.webp", "/media/2020/11/TheGlobal.School-Platform-1.webp", "/media/2020/11/Mural.webp"]
 ---
 # Únete a la Red Global de Consultores & Capacitadores
 
@@ -32,7 +32,7 @@ images: ["/media/2020/07/Alexis-Consultant.webp", "/media/2021/03/The-Global-Sch
 
 **√** **Publica tus artículos** en nuestro Foro y Blog.
 
-![The Global School Consultants](/media/2021/03/The-Global-School-Consultants-Collage-WEB.webp "The Global School Consultants")
+![The Global School Consultants](/media/2021/03/The-Global-School-Consultants-Collage-2027.webp "The Global School Consultants")
 
 ### **DISEÑA Y OFRECE TUS SERVICIOS Y PROGRAMAS**
 

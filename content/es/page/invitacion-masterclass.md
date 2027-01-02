@@ -12,7 +12,7 @@ ogImage: "/media/2024/02/The-New-Global-School.webp"
 hero: "/media/2021/11/Comunidad-The-Global-Banner.webp"
 targetKeyword: "Invitación: Tu Masterclass en The Global School for Social Leaders"
 sourceUrl: "https://es.theglobal.school/invitacion-masterclass/"
-images: ["/media/2021/11/Comunidad-The-Global-Banner.webp", "/media/2021/03/The-Global-School-Consultants-Collage-WEB.webp", "/media/2021/12/Roberto-Arrucha-Profile-350.webp", "/media/2021/12/Alejandro-Profile-PIC-CROP-350.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1.webp", "/media/2021/12/Maria-Elena-Martinez-crop-360.webp", "/media/2021/12/Johanna-crop-360.webp", "/media/2021/12/Karla-perfil-350.webp", "/media/2021/12/Maria-Cool-Team-360.webp"]
+images: ["/media/2021/11/Comunidad-The-Global-Banner.webp", "/media/2021/03/The-Global-School-Consultants-Collage-2027.webp", "/media/2021/12/Roberto-Arrucha-Profile-350.webp", "/media/2021/12/Alejandro-Profile-PIC-CROP-350.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1.webp", "/media/2021/12/Maria-Elena-Martinez-crop-360.webp", "/media/2021/12/Karla-perfil-350.webp", "/media/2021/12/Maria-Cool-Team-360.webp"]
 ---
 # Tu Masterclass en The Global School for Social Leaders
 
@@ -105,7 +105,7 @@ Ofrecemos eventos, capacitación, talleres, consultoría, investigación y desar
 
 ### **¿Con quiénes trabajamos?**
 
-![The Global School Consultants](/media/2021/03/The-Global-School-Consultants-Collage-WEB.webp "The Global School Consultants")
+![The Global School Consultants](/media/2021/03/The-Global-School-Consultants-Collage-2027.webp "The Global School Consultants")
 
 **1.** Líderes Religiosos y Espirituales  
 **2.** Entrenadores Personales  
@@ -171,16 +171,6 @@ Profesional con más de 15 años de experiencia en Negocios y Marketing Internac
 Events
 
 Más de 10 años de experiencia trabajando con emprendedores y startups en Eventos y Desarrollo de Comunidades.
-
-![Johanna Syrch](/media/2021/12/Johanna-crop-360.webp)
-
-#### Johanna Syrch
-
-Communications & Events
-
-Más de 10 años de experiencia en organización y logística de eventos.
-
-- [LinkedIn](https://www.linkedin.com/in/johanna-syrch/)
 
 ![Karla Soto Jácome](/media/2021/12/Karla-perfil-350.webp)
 

@@ -12,7 +12,7 @@ ogImage: "/media/2020/05/Carta-a-la-humanidad-desde-2100-Roberto-A.-Arrucha.webp
 hero: "/media/2020/05/247EBFF7-5EAC-4D03-9742-E42ED05BFB54-1024x1024.webp"
 targetKeyword: "Carta a la humanidad desde 2100"
 sourceUrl: "https://es.theglobal.school/carta-a-la-humanidad-desde-2100/"
-images: ["/media/2020/05/247EBFF7-5EAC-4D03-9742-E42ED05BFB54-1024x1024.webp", "/media/2020/05/Historia-sobre-la-extinción-humana-Mexico-1024x1024.webp", "/media/2020/05/pandemic-1.webp", "/media/2021/03/The-Global-School-Consultants-Collage-WEB.webp", "/media/2020/05/2020_past_overshoot-days-english-large.webp", "/media/2020/05/inline-climate-agreement-m4a-1024x576.webp", "/media/2020/05/IMG_9961-1024x576.webp", "/media/2020/05/BE-HAPPY-1024x576.webp", "/media/2020/05/Mars-1024x597.webp", "/media/2020/05/Roberto2_circular.webp"]
+images: ["/media/2020/05/247EBFF7-5EAC-4D03-9742-E42ED05BFB54-1024x1024.webp", "/media/2020/05/Historia-sobre-la-extinción-humana-Mexico-1024x1024.webp", "/media/2020/05/pandemic-1.webp", "/media/2021/03/The-Global-School-Consultants-Collage-2027.webp", "/media/2020/05/2020_past_overshoot-days-english-large.webp", "/media/2020/05/inline-climate-agreement-m4a-1024x576.webp", "/media/2020/05/IMG_9961-1024x576.webp", "/media/2020/05/BE-HAPPY-1024x576.webp", "/media/2020/05/Mars-1024x597.webp", "/media/2020/05/Roberto2_circular.webp"]
 ---
 **En el año 1980, todos pensábamos que el fin del mundo sería por una guerra nuclear o un meteorito, y que nuestra supervivencia recaería en viajar al sur, lejos de la radiación. Esta carta a la humanidad desde 2100 revela qué fue lo que realmente pasó:**
 
@@ -96,7 +96,7 @@ Esa fue la primera batalla de una gran batalla más cruel que pondría realmente
 
     **◍** **En 1990** se nos advertía que la transgresión a la vida animal causaría la mutación y transmisión de enfermedades.
 
-[![The Global School Consultants](/media/2021/03/The-Global-School-Consultants-Collage-WEB.webp)](https://es.theglobal.school)
+[![The Global School Consultants](/media/2021/03/The-Global-School-Consultants-Collage-2027.webp)](https://es.theglobal.school)
 
 *[The Global School](https://es.theglobal.school), educación global para líderes en sustentabilidad e innovación social.*
 

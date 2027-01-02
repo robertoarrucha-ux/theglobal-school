@@ -12,7 +12,7 @@ ogImage: "/media/2023/06/Certification-in-Sustainability-ISO-37101.webp"
 hero: "/media/2022/04/Latam-Summit-OFID-WEB-2.webp"
 targetKeyword: "Acerca de The Global School"
 sourceUrl: "https://es.theglobal.school/nosotros/"
-images: ["/media/2022/04/Latam-Summit-OFID-WEB-2.webp", "/media/2023/03/Top-Compliance-logo.webp", "/media/2023/08/AMDTech3-logo.webp", "/media/2023/07/Logotipo-Firma-club.webp", "/media/2023/06/Manuia-logo.webp", "/media/2022/10/Laboratoria-Logo.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2023/03/Cafam-logo.webp", "/media/2023/03/iap-logo.webp", "/media/2023/04/Climate-Reality-logo.webp", "/media/2023/06/Logo-CAGG.webp", "/media/2023/06/UAOM-logo.webp", "/media/2021/12/Roberto-Arrucha-Profile-350.webp", "/media/2021/12/Alejandro-Profile-PIC-CROP-350.webp", "/media/2025/07/Latin-American-Leaders-Awards-Francisco-Colunga-equipo.webp", "/media/2021/12/Maria-Elena-Martinez-crop-360.webp", "/media/2023/07/Fernando-crop.webp", "/media/2022/01/Noemi-Zozaya-perfil-crop-360.webp", "/media/2021/12/Johanna-crop-360.webp", "/media/2021/12/Maria-Cool-Team-360.webp"]
+images: ["/media/2022/04/Latam-Summit-OFID-WEB-2.webp", "/media/2023/03/Top-Compliance-logo.webp", "/media/2023/08/AMDTech3-logo.webp", "/media/2023/07/Logotipo-Firma-club.webp", "/media/2023/06/Manuia-logo.webp", "/media/2022/10/Laboratoria-Logo.webp", "/media/2019/10/Bank-Ki-Moon-Logo.webp", "/media/2023/03/Cafam-logo.webp", "/media/2023/03/iap-logo.webp", "/media/2023/04/Climate-Reality-logo.webp", "/media/2023/06/Logo-CAGG.webp", "/media/2023/06/UAOM-logo.webp", "/media/2021/12/Roberto-Arrucha-Profile-350.webp", "/media/2021/12/Alejandro-Profile-PIC-CROP-350.webp", "/media/2025/07/Latin-American-Leaders-Awards-Francisco-Colunga-equipo.webp", "/media/2021/12/Maria-Elena-Martinez-crop-360.webp", "/media/2023/07/Fernando-crop.webp", "/media/2022/01/Noemi-Zozaya-perfil-crop-360.webp", "/media/2021/12/Maria-Cool-Team-360.webp"]
 ---
 # The New Global School
 
@@ -199,16 +199,6 @@ Liderazgo & Cultura
 Profesional con más de 20 años de experiencia en cultura cooporativa, inclusión, género y liderazgo.
 
 Premio a líder de América Latina, y Emprendedora del año.
-
-![Johanna Syrch](/media/2021/12/Johanna-crop-360.webp)
-
-#### Johanna Syrch
-
-Comunicaciones & Eventos
-
-Más de 10 años de experiencia en organización y logística de eventos intenacionales.
-
-- [LinkedIn](https://www.linkedin.com/in/johanna-syrch/)
 
 ![Tu lugar está aquí.](/media/2021/12/Maria-Cool-Team-360.webp)
 

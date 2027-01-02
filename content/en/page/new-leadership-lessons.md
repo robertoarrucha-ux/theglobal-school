@@ -12,7 +12,7 @@ ogImage: "/media/2024/02/The-New-Global-School.webp"
 hero: "/media/2023/06/Attila-Suba-small.webp"
 targetKeyword: "New Leadership Lessons"
 sourceUrl: "https://theglobal.school/new-leadership-lessons/"
-images: ["/media/2023/06/Attila-Suba-small.webp", "/media/2023/06/Nadja-Schmidt-TRANSPA-web.webp", "/media/2023/06/Lila-Behr-Inspiring-Leadership.webp", "/media/2023/06/helena-norberg-hodge-inspiring-leadership.webp", "/media/2022/04/Latam-Summit-OFID-WEB-2.webp", "/media/2021/03/The-Global-School-Consultants-Collage-WEB.webp", "/media/2021/12/Roberto-Arrucha-Profile-350.webp", "/media/2021/12/Alejandro-Profile-PIC-CROP-350.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1.webp", "/media/2022/01/Noemi-Zozaya-perfil-crop-360.webp", "/media/2021/12/Johanna-crop-360.webp", "/media/2021/12/Maria-Cool-Team-360.webp"]
+images: ["/media/2023/06/Attila-Suba-small.webp", "/media/2023/06/Nadja-Schmidt-TRANSPA-web.webp", "/media/2023/06/Lila-Behr-Inspiring-Leadership.webp", "/media/2023/06/helena-norberg-hodge-inspiring-leadership.webp", "/media/2022/04/Latam-Summit-OFID-WEB-2.webp", "/media/2021/03/The-Global-School-Consultants-Collage-2027.webp", "/media/2021/12/Roberto-Arrucha-Profile-350.webp", "/media/2021/12/Alejandro-Profile-PIC-CROP-350.webp", "/media/2021/11/Lore-Gomez-Crop-Profile-1.webp", "/media/2022/01/Noemi-Zozaya-perfil-crop-360.webp", "/media/2021/12/Maria-Cool-Team-360.webp"]
 ---
 # New Leadership Lessons
 
@@ -116,7 +116,7 @@ Our methodology is built upon 10 years of work experience with**leaders around t
 
 ### **Where do we work?**
 
-![The Global School Consultants](/media/2021/03/The-Global-School-Consultants-Collage-WEB.webp "The Global School Consultants")
+![The Global School Consultants](/media/2021/03/The-Global-School-Consultants-Collage-2027.webp "The Global School Consultants")
 
 We are based in Vienna, Austria.
 
@@ -183,16 +183,6 @@ Director of Culture
 Professional with over 15 years of experience in inclusion, diversity & culture.
 
 - [LinkedIn](https://www.linkedin.com/in/noemizozaya/)
-
-![Johanna Syrch](/media/2021/12/Johanna-crop-360.webp)
-
-#### Johanna Syrch
-
-Communications & Events
-
-Professional with over 10 years of experience organising and managing international events.
-
-- [LinkedIn](https://www.linkedin.com/in/johanna-syrch/)
 
 ![This is your spot.](/media/2021/12/Maria-Cool-Team-360.webp)
 
