@@ -8,8 +8,10 @@ const t = L
       group: 'Tamaño aproximado del grupo', dates: 'Fechas tentativas',
       country: 'País', message: 'Cuéntanos tu objetivo', send: 'Enviar solicitud',
       consent: 'Puedes compartir mi consulta con el organizador local de mi región, si aplica.',
-      ok: '¡Gracias! Hemos recibido tu mensaje y te respondemos en 24 h.',
-      err: 'Hubo un error. Intenta de nuevo o escríbenos a hello@theglobal.school.',
+      ok: '¡Gracias! Recibimos tu mensaje: te respondemos en menos de 24 h hábiles y ya te enviamos un correo de confirmación.',
+      err: 'No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.',
+      rate: 'Ya recibimos varios mensajes desde tu conexión. Escríbenos por WhatsApp y te atendemos enseguida.',
+      sending: 'Enviando…', wa: 'Escribir por WhatsApp',
       audienceOpts: ['Selecciona…', 'Universidad o escuela', 'Empresa', 'Gobierno / sector público', 'Organización u ONG', 'Persona / líder individual', 'Agencia u operador (quiero ser partner)'],
       groupOpts: ['Selecciona…', 'Solo yo', '2 a 10', '11 a 25', '26 a 50', 'Más de 50'],
     }
@@ -19,8 +21,10 @@ const t = L
       group: 'Approximate group size', dates: 'Tentative dates',
       country: 'Country', message: 'Tell us your goal', send: 'Send request',
       consent: 'You may share my enquiry with the local organizer for my region, if applicable.',
-      ok: 'Thank you! We received your message and will reply within 24h.',
-      err: 'Something went wrong. Please try again or email hello@theglobal.school.',
+      ok: 'Thank you! We received your message: we reply within 24 business hours and have sent you a confirmation email.',
+      err: 'It could not be sent. Please try again or message us on WhatsApp.',
+      rate: 'We already received several messages from your connection. Message us on WhatsApp and we will help right away.',
+      sending: 'Sending…', wa: 'Message us on WhatsApp',
       audienceOpts: ['Select…', 'University or school', 'Company', 'Government / public sector', 'Organization or NGO', 'Individual / leader', 'Agency or operator (I want to partner)'],
       groupOpts: ['Select…', 'Just me', '2 to 10', '11 to 25', '26 to 50', 'More than 50'],
     };
@@ -56,8 +60,9 @@ const t = L
     <span>{t.consent}</span>
   </label>
   <input type="text" name="company" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
-  <button type="submit">{t.send}</button>
-  <p class="form-msg" data-ok={t.ok} data-err={t.err} hidden></p>
+  <button type="submit" data-sending={t.sending}>{t.send}</button>
+  <p class="form-msg" data-ok={t.ok} data-err={t.err} data-rate={t.rate} hidden></p>
+  <a class="lf-wa" href="https://api.whatsapp.com/send/?phone=4367761735010" target="_blank" rel="noopener" hidden>{t.wa}</a>
 </form>
 
 <style>
@@ -89,6 +94,7 @@ const t = L
   .form-msg { font-weight: 600; font-size: .9rem; padding: .4rem 0; margin: 0; }
   .form-msg.ok { color: #4ade80; }
   .form-msg.err { color: #ff7a7a; }
+  .lead-form a.lf-wa { justify-self: start; font-weight: 700; color: #4ade80; text-decoration: underline; text-underline-offset: 3px; }
 </style>
 
 <script>
@@ -111,7 +117,11 @@ const t = L
       e.preventDefault();
       const btn = f.querySelector('button')!;
       const msg = f.querySelector('.form-msg') as HTMLElement;
+      const label = btn.textContent;
+      const wa = f.querySelector('.lf-wa') as HTMLElement;
       btn.disabled = true;
+      btn.textContent = btn.dataset.sending || label;
+      wa.hidden = true;
       const data = Object.fromEntries(new FormData(f).entries());
       (data as any).lang = f.dataset.lang;
       (data as any).page = location.pathname;
@@ -122,16 +132,18 @@ const t = L
           body: JSON.stringify(data),
         });
         const j = await r.json();
-        if (!j.ok) throw new Error();
+        if (!j.ok) throw new Error(j.error || 'fail');
         msg.textContent = msg.dataset.ok!;
         msg.className = 'form-msg ok';
         f.reset();
-      } catch {
-        msg.textContent = msg.dataset.err!;
+      } catch (err) {
+        msg.textContent = (err as Error).message === 'rate' ? msg.dataset.rate! : msg.dataset.err!;
         msg.className = 'form-msg err';
+        wa.hidden = false;
       } finally {
         msg.hidden = false;
         btn.disabled = false;
+        btn.textContent = label;
       }
     });
   });

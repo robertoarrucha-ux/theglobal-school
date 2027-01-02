@@ -28,6 +28,13 @@ function esc(s = '') {
   return String(s).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
 }
 
+const WA_LINK = (text) => `https://api.whatsapp.com/send/?phone=4367761735010&text=${encodeURIComponent(text)}`;
+const ipOf = (req) => (req.headers['x-forwarded-for'] || '').toString().split(',')[0].trim() || req.ip || 'unknown';
+const btnHtml = (href, label) =>
+  `<p style="margin:22px 0"><a href="${href}" style="background:#7c3aed;color:#fff;text-decoration:none;padding:12px 22px;border-radius:8px;font-weight:bold;display:inline-block">${esc(label)}</a></p>`;
+const shell = (inner) => `<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;color:#222;font-size:16px;line-height:1.6">${inner}
+  <hr style="border:0;border-top:1px solid #eee;margin:26px 0 10px"><p style="font-size:12px;color:#999;margin:0">The New Global School · Viena, Austria</p></div>`;
+
 export const submitLead = onRequest(
   { region: 'us-central1', secrets: [SMTP_USER, SMTP_PASS], cors: ALLOWED_ORIGINS, maxInstances: 5 },
   async (req, res) => {
@@ -54,6 +61,27 @@ export const submitLead = onRequest(
     if (hp) return res.status(200).json({ ok: true }); // bot: fingir éxito
     if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
       return res.status(400).json({ ok: false, error: 'validation' });
+    }
+
+    // 0) Guardar el mensaje antes de mandar correos: si el SMTP falla, no se pierde
+    //    (colección privada `leads`; las reglas lo niegan todo al público). Además,
+    //    tope de 5 mensajes por hora por IP, para que nadie use la autorespuesta
+    //    para llenar de correos el buzón de un tercero.
+    const db = votesDb();
+    const ipHash = crypto.createHash('sha256').update(ipOf(req) + VOTE_SALT).digest('hex').slice(0, 40);
+    let leadRef = null;
+    try {
+      // Solo igualdad en la consulta (sin índice compuesto); la hora se filtra aquí.
+      const since = new Date(Date.now() - 3600 * 1000).toISOString();
+      const mine = await db.collection('leads').where('ipHash', '==', ipHash).limit(200).get();
+      if (mine.docs.filter((d) => (d.data().at || '') >= since).length >= 5) return res.status(429).json({ ok: false, error: 'rate' });
+      leadRef = await db.collection('leads').add({
+        name, email, phone, message, interest, audience, groupSize, dates, country, consentShare, lang, page,
+        ipHash, at: new Date().toISOString(), notified: false,
+      });
+    } catch (err) {
+      // Sin base de datos igual se intenta el correo: mejor un lead sin respaldo que ninguno.
+      console.error('submitLead store error:', err && err.message);
     }
 
     const transporter = nodemailer.createTransport({
@@ -85,11 +113,27 @@ export const submitLead = onRequest(
     };
 
     // 2) Autorespuesta al remitente
+    // Autorespuesta: confirma, dice qué sigue y deja un paso claro (WhatsApp para
+    // adelantar la conversación) además de responder el correo.
+    const first = esc(name.split(' ')[0]);
+    const wa = WA_LINK(lang === 'es'
+      ? `Hola, soy ${name}. Acabo de escribirles desde el sitio${interest ? ` sobre ${interest}` : ''}.`
+      : `Hi, I'm ${name}. I just wrote to you from the website${interest ? ` about ${interest}` : ''}.`);
     const t = lang === 'es'
-      ? { subj: 'Gracias por contactarnos, The New Global School',
-          body: `Hola ${esc(name)},<br><br>Gracias por escribirnos. Hemos recibido tu mensaje y te responderemos muy pronto.<br><br>Un saludo,<br><b>The New Global School</b><br>Educación y Eventos para Líderes Globales` }
-      : { subj: 'Thank you for reaching out, The New Global School',
-          body: `Hi ${esc(name)},<br><br>Thanks for getting in touch. We've received your message and will get back to you shortly.<br><br>Best regards,<br><b>The New Global School</b><br>Education & Events for Global Leaders` };
+      ? { subj: 'Recibimos tu mensaje, The New Global School',
+          body: `<p>Hola ${first}:</p>
+            <p>Gracias por escribirnos. Ya tenemos tu mensaje${interest ? ` sobre <b>${esc(interest)}</b>` : ''} y te respondemos en menos de 24 horas en días hábiles.</p>
+            <p>Para que la primera respuesta ya te sirva, cuéntanos si puedes: cuántas personas serían, en qué fechas piensan viajar y qué quieren que su grupo se lleve del viaje.</p>
+            <p><b>¿Prefieres hablarlo ya?</b> Escríbenos por WhatsApp y lo vemos hoy mismo.</p>
+            ${btnHtml(wa, 'Escribir por WhatsApp')}
+            <p>O responde este correo, nos llega directo.</p>` }
+      : { subj: 'We received your message, The New Global School',
+          body: `<p>Hi ${first},</p>
+            <p>Thanks for writing to us. We have your message${interest ? ` about <b>${esc(interest)}</b>` : ''} and will reply within 24 hours on business days.</p>
+            <p>To make our first reply useful, tell us if you can: how many people, which dates you have in mind and what you want your group to take away from the trip.</p>
+            <p><b>Prefer to talk now?</b> Message us on WhatsApp and we can look at it today.</p>
+            ${btnHtml(wa, 'Message us on WhatsApp')}
+            <p>Or just reply to this email, it comes straight to us.</p>` };
 
     const autoreply = {
       from: `"${FROM_NAME}" <${FROM_EMAIL}>`,
@@ -97,17 +141,24 @@ export const submitLead = onRequest(
       replyTo: FROM_EMAIL,
       subject: t.subj,
       headers: { 'List-Unsubscribe': `<mailto:${FROM_EMAIL}?subject=unsubscribe>` },
-      html: `<div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:20px">${t.body}</div>`,
+      html: shell(t.body),
     };
 
+    // El aviso interno es lo crítico; la autorespuesta falla sin tumbar la solicitud
+    // (antes, si fallaba, el visitante veía un error y volvía a enviar: lead duplicado).
     try {
       await transporter.sendMail(notify);
-      await transporter.sendMail(autoreply);
-      return res.status(200).json({ ok: true });
+      if (leadRef) await leadRef.update({ notified: true }).catch(() => {});
     } catch (err) {
-      console.error('submitLead error:', err && err.message, '| code:', err && err.code);
-      return res.status(500).json({ ok: false, error: 'send' });
+      console.error('submitLead notify error:', err && err.message, '| code:', err && err.code);
+      if (!leadRef) return res.status(500).json({ ok: false, error: 'send' });
     }
+    try {
+      await transporter.sendMail(autoreply);
+    } catch (err) {
+      console.error('submitLead autoreply error:', err && err.message);
+    }
+    return res.status(200).json({ ok: true });
   }
 );
 
@@ -477,6 +528,44 @@ export const waitlist = onRequest(
       } catch (err) {
         // El registro ya esta guardado: un fallo de correo no debe perder el lead.
         console.error('waitlist mail error:', err && err.message);
+      }
+      // Confirmación a la persona: qué sigue y un paso que acerca la salida
+      // (cuantos más interesados, antes se confirma el grupo).
+      try {
+        const es = lang === 'es';
+        const url = `https://${es ? 'es.' : ''}theglobal.school/${es ? 'experiencias' : 'experiences'}/${slug}/`;
+        const seasonTxt = es ? (season === 'summer' ? 'verano' : 'invierno') : season;
+        const wa = WA_LINK(es
+          ? `Hola, soy ${name}. Me apunté a la lista de ${slug} (${seasonTxt}) y quiero saber más.`
+          : `Hi, I'm ${name}. I joined the list for ${slug} (${seasonTxt}) and would like to know more.`);
+        const first = esc(name.split(' ')[0]);
+        const transporter = nodemailer.createTransport({
+          host: SMTP_HOST, port: SMTP_PORT, secure: SMTP_PORT === 465,
+          auth: { user: SMTP_USER.value(), pass: SMTP_PASS.value() },
+          tls: { rejectUnauthorized: false, minVersion: 'TLSv1.2' },
+        });
+        await transporter.sendMail({
+          from: `"${FROM_NAME}" <${FROM_EMAIL}>`,
+          to: email,
+          replyTo: FROM_EMAIL,
+          headers: { 'List-Unsubscribe': `<mailto:${FROM_EMAIL}?subject=unsubscribe>` },
+          subject: es ? 'Estás en la lista de espera, The New Global School' : "You're on the waiting list, The New Global School",
+          html: shell(es
+            ? `<p>Hola ${first}:</p>
+               <p>Ya estás en la lista de la salida de <b>${seasonTxt}</b>. Son ${result.count} ${result.count === 1 ? 'persona interesada' : 'personas interesadas'} hasta ahora.</p>
+               <p>Cuando el grupo se confirme te presentamos con el organizador de tu región, que gestiona la inscripción. No tienes que hacer nada más.</p>
+               <p><b>¿Quieres que salga antes?</b> Comparte el viaje con quien podría ir contigo: cada persona acerca la fecha.</p>
+               ${btnHtml(url, 'Ver y compartir el viaje')}
+               <p>¿Dudas? <a href="${wa}">Escríbenos por WhatsApp</a> o responde este correo. Si ya no te interesa, respóndenos y borramos tus datos.</p>`
+            : `<p>Hi ${first},</p>
+               <p>You are on the list for the <b>${seasonTxt}</b> departure. ${result.count} ${result.count === 1 ? 'person is' : 'people are'} interested so far.</p>
+               <p>Once the group is confirmed we will introduce you to the local organizer, who handles registration. Nothing else to do for now.</p>
+               <p><b>Want it to happen sooner?</b> Share the trip with anyone who might join you: every person brings the date closer.</p>
+               ${btnHtml(url, 'See and share the trip')}
+               <p>Questions? <a href="${wa}">Message us on WhatsApp</a> or reply to this email. If you are no longer interested, reply and we will delete your data.</p>`),
+        });
+      } catch (err) {
+        console.error('waitlist confirm mail error:', err && err.message);
       }
     }
 

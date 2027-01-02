@@ -10,7 +10,7 @@ import { LANG } from '../lib/site';
 import { editionRows } from '../lib/editions';
 const { x } = Astro.props as any;
 const L = LANG === 'es';
-const rows = editionRows(x, L);
+const rows = editionRows(x, L, true);
 
 const t = L
   ? {

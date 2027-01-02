@@ -42,8 +42,11 @@ export function seasonsText(x: any, es: boolean): string {
 
 // Filas por edición para la caja lateral: { season: 'summer', label: "Verano 2027", range: "14 – 23 jul" }.
 // `season` lo necesita la lista de espera, que cuenta interesados por salida.
-export function editionRows(x: any, es: boolean): { season: 'summer' | 'winter'; label: string; range: string }[] {
-  const eds: Edition[] = Array.isArray(x?.editions) ? x.editions : [];
+// upcomingOnly: solo salidas que no han terminado (la lista de espera no debe ofrecer fechas pasadas).
+export function editionRows(x: any, es: boolean, upcomingOnly = false): { season: 'summer' | 'winter'; label: string; range: string }[] {
+  const today = new Date().toISOString().slice(0, 10);
+  const eds: Edition[] = (Array.isArray(x?.editions) ? x.editions : [])
+    .filter((e: Edition) => !upcomingOnly || (e.endDate || e.startDate) >= today);
   const loc = es ? 'es-ES' : 'en-US';
   const fmtS = (iso: string) => new Date(iso + 'T00:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'short' });
   // En orden de fecha: la salida más próxima primero.
